@@ -1,0 +1,46 @@
+# Publicación MANUAL del sitio en Firebase Hosting (proyecto capassotech).
+# Hace lo mismo que `npm run build && firebase deploy --only hosting`, pero desde GitHub:
+# solo corre cuando alguien lo dispara (Actions → "Publicar" → Run workflow). Un push a main
+# no publica nada.
+#
+# Secret del repo (Settings → Secrets and variables → Actions → New repository secret):
+#   FIREBASE_SERVICE_ACCOUNT_HOSTING  JSON completo de una cuenta de servicio del proyecto
+#                                     capassotech con permiso de Firebase Hosting.
+name: Publicar
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: publicar
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  publicar:
+    # Solo desde main: nunca se publica una rama a medio hacer.
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Revisar secret
+        env:
+          CUENTA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_HOSTING }}
+        run: |
+          [ -n "$CUENTA" ] || { echo "::error::Falta el secret FIREBASE_SERVICE_ACCOUNT_HOSTING"; exit 1; }
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # Incluye el pre-render de cada página (scripts/prerender.mjs).
+      - name: Build
+        run: npm run build
+      - uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_HOSTING }}
+          projectId: capassotech
+          channelId: live
