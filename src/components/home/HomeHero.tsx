@@ -9,9 +9,9 @@ import { abrirWhatsApp } from "./contacto";
 const demora = (s: number) => ({ animationDelay: `${Math.max(0, s - 0.55)}s` });
 
 const HomeHero = () => {
-  const irADolores = (e: MouseEvent<HTMLAnchorElement>) => {
+  const irAlProblema = (e: MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
-    document.getElementById("dolores")?.scrollIntoView({ behavior: "smooth" });
+    document.getElementById("problema")?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
@@ -51,28 +51,30 @@ const HomeHero = () => {
 
           <span className="cx-pill cx-rise" style={demora(0.9)}>
             <span className="cx-live" aria-hidden="true" />
-            Sistemas informáticos a medida para empresas
+            Software a medida para comercios y distribuidoras
           </span>
 
           <h1 className="cx-display cx-title-xl mt-8">
-            <span className="cx-rise block" style={demora(1.05)}>Software que te</span>
-            <span className="cx-rise cx-gradient-text block pb-[0.08em]" style={demora(1.2)}>facilita la vida.</span>
+            <span className="cx-rise block" style={demora(1.05)}>Cargás cada pedido</span>
+            <span className="cx-rise cx-gradient-text block pb-[0.08em]" style={demora(1.2)}>tres veces.</span>
           </h1>
 
           <p
             className="cx-rise mt-8 max-w-2xl text-lg font-light leading-snug text-capasso-muted md:text-2xl"
             style={demora(1.4)}
           >
-            Hacemos el sistema que tu empresa necesita, para que dejes de hacer a mano lo que puede hacerse solo.
+            En WhatsApp, en el Excel y en ARCA. Hacemos un sistema a la medida de tu comercio para que lo cargues una vez y el resto pase solo.
           </p>
 
           <div className="cx-rise mt-10 flex flex-wrap gap-4" style={demora(1.55)}>
             <button
               type="button"
-              onClick={() => abrirWhatsApp("hero", "Hola CapassoTech, les quiero contar un problema de mi empresa")}
+              onClick={() =>
+                abrirWhatsApp("hero", "Hola CapassoTech, cargamos los pedidos a mano en varios lados y queremos ordenarlo")
+              }
               className="cx-btn cx-btn-primary"
             >
-              Contanos tu problema
+              Contanos cómo vendés hoy
               <ArrowRight className="cx-arrow h-5 w-5" />
             </button>
             <button type="button" onClick={() => abrirWhatsApp("hero_whatsapp")} className="cx-btn cx-btn-ghost">
@@ -84,8 +86,8 @@ const HomeHero = () => {
       </div>
 
       <a
-        href="#dolores"
-        onClick={irADolores}
+        href="#problema"
+        onClick={irAlProblema}
         className="cx-rise absolute bottom-8 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-white/50 transition-colors hover:text-capasso-primary"
         style={demora(1.9)}
       >

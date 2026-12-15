@@ -4,9 +4,10 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import StickyCTA from "@/components/StickyCTA";
 import HomeHero from "@/components/home/HomeHero";
-import PainsSection from "@/components/home/PainsSection";
+import ProblemSection from "@/components/home/ProblemSection";
+import SolutionSection from "@/components/home/SolutionSection";
+import ValueSection from "@/components/home/ValueSection";
 import SystemsMarquee from "@/components/home/SystemsMarquee";
-import WhatWeDo from "@/components/home/WhatWeDo";
 import StepsSection from "@/components/home/StepsSection";
 import ClientsSection from "@/components/home/ClientsSection";
 import ClosingSection from "@/components/home/ClosingSection";
@@ -43,7 +44,7 @@ const Home = () => {
 
   usePageSEO({
     title: "CapassoTech | Software a medida para empresas en Argentina",
-    description: "Desarrollamos software a medida: facturación electrónica con ARCA, sistemas para transporte, integración con Mercado Libre, punto de venta, plataformas de cursos y automatizaciones con IA. Desde Paraná para toda Argentina.",
+    description: "Software a medida para comercios y distribuidoras: cargás el pedido una vez y se factura en ARCA, se descuenta el stock y ves qué falta cobrar. También hacemos sistemas para transporte, Mercado Libre, punto de venta y cursos. Desde Paraná para toda Argentina.",
     canonical: "https://capassotech.com/",
     image: "https://capassotech.com/og-image.jpg",
     ogType: "website",
@@ -65,11 +66,12 @@ const Home = () => {
       <Header />
       <main>
         <HomeHero />
-        <PainsSection />
-        <SystemsMarquee />
-        <WhatWeDo />
+        <ProblemSection />
+        <SolutionSection />
+        <ValueSection />
         <StepsSection />
         <ClientsSection />
+        <SystemsMarquee />
         <FaqSection />
         <ClosingSection />
       </main>

@@ -11,6 +11,11 @@ export const PREGUNTAS = [
       "Depende de lo que haga falta resolver. Después de una llamada de 15 minutos, sin costo, te mandamos una propuesta con qué hacemos, cuánto sale y cuándo está.",
   },
   {
+    pregunta: "¿Tengo que pagar todo el desarrollo de entrada?",
+    respuesta:
+      "No. Pagás un abono mensual por el uso del sistema, y nosotros lo mantenemos funcionando.",
+  },
+  {
     pregunta: "¿Pueden hacerse cargo de un sistema que ya tengo?",
     respuesta:
       "Sí, aunque lo haya hecho otro equipo. Lo revisamos, lo arreglamos, lo mantenemos funcionando y le sumamos lo que necesites.",
