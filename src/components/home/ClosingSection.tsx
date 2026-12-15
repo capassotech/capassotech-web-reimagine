@@ -35,7 +35,7 @@ const ClosingSection = () => {
 
         <div className="mt-20 grid gap-14 lg:grid-cols-2 lg:gap-20">
           <div className="reveal reveal-delay-1">
-            <p className="cx-display text-[clamp(28px,3vw,44px)] font-bold leading-tight">Contanos cómo cargás hoy un pedido.</p>
+            <p className="cx-display text-[clamp(28px,3vw,44px)] font-bold leading-tight">Contanos qué hacen a mano hoy.</p>
             <p className="mt-4 text-lg text-capasso-muted md:text-xl">Te respondemos en menos de un día hábil.</p>
 
             <div className="mt-10 flex flex-wrap gap-4">

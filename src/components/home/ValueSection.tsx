@@ -1,4 +1,4 @@
-import { Blocks, Ruler, Wallet } from "lucide-react";
+import { Blocks, Eye, Layers, Ruler } from "lucide-react";
 import { useReveal } from "@/hooks/useReveal";
 import { seguirCursor } from "./contacto";
 
@@ -6,17 +6,22 @@ const PROPUESTA = [
   {
     icono: Ruler,
     titulo: "Hecho a cómo ya trabajás",
-    linea: "Primero entendemos cómo vendés y facturás hoy. El sistema se adapta a eso, no al revés.",
+    linea: "Primero entendemos cómo trabaja tu empresa hoy. El sistema se adapta a eso, no al revés.",
   },
   {
-    icono: Wallet,
-    titulo: "Sin una inversión grande de entrada",
-    linea: "Pagás un abono mensual por el sistema, no un desarrollo entero por adelantado. Nosotros lo mantenemos funcionando.",
+    icono: Layers,
+    titulo: "Cualquier sistema, un solo equipo",
+    linea: "Gestión, facturación, logística, ventas online, cursos, apps. Si tu empresa lo necesita, lo hacemos.",
   },
   {
     icono: Blocks,
     titulo: "Arrancamos con piezas que ya funcionan",
     linea: "Usamos sistemas propios ya probados, como Faktia para facturar en ARCA y Vialto para logística. Por eso llegás antes.",
+  },
+  {
+    icono: Eye,
+    titulo: "Ves avances desde el principio",
+    linea: "Usás el sistema por partes, sin esperar meses, y sabés siempre en qué estamos.",
   },
 ];
 
@@ -31,7 +36,7 @@ const ValueSection = () => {
           A tu medida. <span className="cx-gradient-text">Sin arrancar de cero.</span>
         </h2>
 
-        <div className="mt-16 grid gap-5 md:grid-cols-3">
+        <div className="mt-16 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
           {PROPUESTA.map(({ icono: Icono, titulo, linea }, i) => (
             <article
               key={titulo}

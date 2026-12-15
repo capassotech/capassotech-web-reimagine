@@ -1,14 +1,21 @@
-import { ArrowDown, ArrowRight, Check, MessageCircle, ShoppingBag, Store } from "lucide-react";
+import { ArrowDown, ArrowRight, Check, GraduationCap, MessageCircle, Smartphone, Store, Truck } from "lucide-react";
 import { useReveal } from "@/hooks/useReveal";
 import { abrirWhatsApp } from "./contacto";
 
 const ENTRADAS = [
   { icono: MessageCircle, texto: "WhatsApp" },
-  { icono: Store, texto: "Mostrador" },
-  { icono: ShoppingBag, texto: "Mercado Libre" },
+  { icono: Smartphone, texto: "Una app o un formulario" },
+  { icono: Store, texto: "El mostrador o la oficina" },
 ];
 
-const RESULTADOS = ["Se factura en ARCA", "Se descuenta el stock", "Ves qué falta cobrar"];
+const RESULTADOS = ["Queda registrado una sola vez", "Se factura y se cobra a tiempo", "Ves todo en un mismo lugar"];
+
+// Ejemplos del mismo esquema en rubros distintos, tomados de sistemas que ya hicimos.
+const EJEMPLOS = [
+  { icono: Store, rubro: "Comercio", linea: "Cargás el pedido: se factura en ARCA y se descuenta el stock." },
+  { icono: Truck, rubro: "Transporte", linea: "Cargás el viaje: queda listo para facturar, con su chofer y su costo." },
+  { icono: GraduationCap, rubro: "Cursos", linea: "El alumno se inscribe: entra a la plataforma y su pago queda registrado." },
+];
 
 const Flecha = () => (
   <div className="flex items-center justify-center text-capasso-primary" aria-hidden="true">
@@ -31,7 +38,7 @@ const SolutionSection = () => {
         {/* Esquema: entra el pedido, pasa por un solo sistema, sale todo hecho */}
         <div className="reveal reveal-delay-2 mt-16 grid items-center gap-6 lg:grid-cols-[1fr_auto_1fr_auto_1fr] lg:gap-8">
           <div className="rounded-[28px] border border-white/10 p-7">
-            <p className="text-sm font-semibold uppercase tracking-[0.14em] text-white/50">Entra el pedido</p>
+            <p className="text-sm font-semibold uppercase tracking-[0.14em] text-white/50">Entra el dato</p>
             <ul className="mt-5 space-y-3">
               {ENTRADAS.map(({ icono: Icono, texto }) => (
                 <li key={texto} className="flex items-center gap-3 text-lg text-white/80">
@@ -47,7 +54,7 @@ const SolutionSection = () => {
           <div className="rounded-[28px] border border-capasso-primary/60 bg-capasso-primary/10 p-7 text-center shadow-[0_0_60px_-12px_rgba(73,181,231,0.5)]">
             <p className="text-sm font-semibold uppercase tracking-[0.14em] text-capasso-primary">Un solo sistema</p>
             <p className="cx-display mt-4 text-[clamp(26px,2.4vw,36px)] font-bold leading-tight">Lo cargás una vez</p>
-            <p className="mt-2 text-capasso-muted">Hecho a la medida de tu comercio</p>
+            <p className="mt-2 text-capasso-muted">Hecho a la medida de tu empresa</p>
           </div>
 
           <Flecha />
@@ -64,13 +71,29 @@ const SolutionSection = () => {
           </ul>
         </div>
 
+        {/* El mismo esquema, en distintos rubros */}
+        <div className="reveal mt-16">
+          <p className="text-sm font-semibold uppercase tracking-[0.14em] text-white/50">Por ejemplo</p>
+          <div className="mt-5 grid gap-4 md:grid-cols-3">
+            {EJEMPLOS.map(({ icono: Icono, rubro, linea }) => (
+              <div key={rubro} className="rounded-2xl border border-white/10 p-6">
+                <p className="flex items-center gap-3 font-semibold text-capasso-primary">
+                  <Icono className="h-5 w-5" strokeWidth={1.8} />
+                  {rubro}
+                </p>
+                <p className="mt-3 text-lg text-white/80">{linea}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
         <div className="reveal mt-16 flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
           <p className="max-w-2xl text-lg text-capasso-muted md:text-xl">
-            Tus pedidos, tus facturas y tu stock en un mismo lugar. Tu equipo sigue vendiendo como siempre.
+            Sea cual sea tu rubro, el sistema se hace a la medida de cómo ya trabaja tu equipo.
           </p>
           <button
             type="button"
-            onClick={() => abrirWhatsApp("solucion", "Hola CapassoTech, quiero ver cómo quedaría el sistema para mi comercio")}
+            onClick={() => abrirWhatsApp("solucion", "Hola CapassoTech, quiero ver cómo quedaría un sistema para mi empresa")}
             className="cx-btn cx-btn-primary self-start md:self-auto"
           >
             Quiero ver cómo quedaría

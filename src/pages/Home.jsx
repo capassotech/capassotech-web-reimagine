@@ -44,7 +44,7 @@ const Home = () => {
 
   usePageSEO({
     title: "CapassoTech | Software a medida para empresas en Argentina",
-    description: "Software a medida para comercios y distribuidoras: cargás el pedido una vez y se factura en ARCA, se descuenta el stock y ves qué falta cobrar. También hacemos sistemas para transporte, Mercado Libre, punto de venta y cursos. Desde Paraná para toda Argentina.",
+    description: "Desarrollamos todo tipo de software a medida para que cargues cada dato una vez y el resto pase solo: gestión, facturación electrónica con ARCA, sistemas para transporte, Mercado Libre, punto de venta, cursos y apps. Desde Paraná para toda Argentina.",
     canonical: "https://capassotech.com/",
     image: "https://capassotech.com/og-image.jpg",
     ogType: "website",

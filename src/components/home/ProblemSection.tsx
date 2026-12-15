@@ -1,8 +1,8 @@
-import { Clock, HandCoins, PackageX, Sheet } from "lucide-react";
+import { Clock, EyeOff, HandCoins, Sheet } from "lucide-react";
 import { useReveal } from "@/hooks/useReveal";
 import { seguirCursor } from "./contacto";
 
-// El problema de un cliente puntual: comercios y distribuidoras que cargan cada pedido a mano en varios lados.
+// El problema: empresas que cargan el mismo dato a mano en varios lados (planillas, WhatsApp, otros sistemas).
 const PERDIDAS = [
   {
     icono: Clock,
@@ -12,12 +12,12 @@ const PERDIDAS = [
   {
     icono: HandCoins,
     titulo: "Ventas que no se cobran",
-    linea: "Un pedido que no se facturó o un saldo que nadie reclamó es plata que no entra.",
+    linea: "Algo que no se facturó o un cobro que nadie reclamó es plata que no entra.",
   },
   {
-    icono: PackageX,
-    titulo: "Stock que no coincide",
-    linea: "Vendés algo que no tenés, o comprás de más porque la planilla no estaba al día.",
+    icono: EyeOff,
+    titulo: "Números en los que no confiás",
+    linea: "Cada planilla dice algo distinto, y terminás decidiendo a ojo.",
   },
 ];
 
@@ -34,8 +34,9 @@ const ProblemSection = () => {
           Lo que se pierde <span className="cx-gradient-text">todas las semanas.</span>
         </h2>
         <p className="reveal reveal-delay-2 mt-8 max-w-3xl text-lg leading-relaxed text-capasso-muted md:text-2xl md:leading-snug">
-          Un pedido entra por WhatsApp. Alguien lo pasa al Excel, después lo factura en ARCA y al final descuenta el
-          stock. Cada paso a mano es una oportunidad de error, y se repite con cada pedido.
+          Un pedido, un viaje o una inscripción entra por WhatsApp. Alguien lo pasa al Excel, después a otro sistema,
+          y a fin de mes alguien revisa que todo coincida. Cada paso a mano es una oportunidad de error, y se repite
+          todos los días.
         </p>
 
         <div className="mt-16 grid gap-5 md:grid-cols-3">
@@ -64,8 +65,8 @@ const ProblemSection = () => {
           <div>
             <p className="cx-label text-white/50">El parche de hoy</p>
             <p className="mt-3 text-xl font-medium leading-snug text-white md:text-2xl">
-              Una planilla, un grupo de WhatsApp y alguien que controla todo a fin de mes. Funciona hasta que esa
-              persona falta, se equivoca o el negocio crece.
+              Una planilla, un grupo de WhatsApp o un sistema enlatado que se usa a medias, y alguien que controla todo a
+              fin de mes. Funciona hasta que esa persona falta, se equivoca o la empresa crece.
             </p>
           </div>
         </div>

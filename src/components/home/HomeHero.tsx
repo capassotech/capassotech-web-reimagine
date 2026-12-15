@@ -51,11 +51,11 @@ const HomeHero = () => {
 
           <span className="cx-pill cx-rise" style={demora(0.9)}>
             <span className="cx-live" aria-hidden="true" />
-            Software a medida para comercios y distribuidoras
+            Software a medida para empresas
           </span>
 
           <h1 className="cx-display cx-title-xl mt-8">
-            <span className="cx-rise block" style={demora(1.05)}>Cargás cada pedido</span>
+            <span className="cx-rise block" style={demora(1.05)}>Cargás el mismo dato</span>
             <span className="cx-rise cx-gradient-text block pb-[0.08em]" style={demora(1.2)}>tres veces.</span>
           </h1>
 
@@ -63,18 +63,18 @@ const HomeHero = () => {
             className="cx-rise mt-8 max-w-2xl text-lg font-light leading-snug text-capasso-muted md:text-2xl"
             style={demora(1.4)}
           >
-            En WhatsApp, en el Excel y en ARCA. Hacemos un sistema a la medida de tu comercio para que lo cargues una vez y el resto pase solo.
+            En WhatsApp, en el Excel y en otro sistema. Hacemos el software a la medida de tu empresa para que lo cargues una vez y el resto pase solo.
           </p>
 
           <div className="cx-rise mt-10 flex flex-wrap gap-4" style={demora(1.55)}>
             <button
               type="button"
               onClick={() =>
-                abrirWhatsApp("hero", "Hola CapassoTech, cargamos los pedidos a mano en varios lados y queremos ordenarlo")
+                abrirWhatsApp("hero", "Hola CapassoTech, cargamos lo mismo a mano en varios lados y queremos ordenarlo")
               }
               className="cx-btn cx-btn-primary"
             >
-              Contanos cómo vendés hoy
+              Contanos cómo trabajás hoy
               <ArrowRight className="cx-arrow h-5 w-5" />
             </button>
             <button type="button" onClick={() => abrirWhatsApp("hero_whatsapp")} className="cx-btn cx-btn-ghost">
