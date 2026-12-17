@@ -68,7 +68,7 @@ export const portfolioItems: PortfolioItem[] = [
     description:
       "Nuestro sistema de facturación electrónica conectado con ARCA: facturas, notas de crédito y recibos en segundos, con PDF listo para enviar. También factura solo desde otros sistemas, por API o importando planillas.",
     tech: ["NestJS", "React", "PostgreSQL", "ARCA"],
-    externalUrl: "https://facturador.capasso.tech/",
+    externalUrl: "https://faktia.com.ar/",
   },
   {
     slug: "gastos",

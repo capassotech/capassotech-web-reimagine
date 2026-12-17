@@ -30,7 +30,7 @@ Responde consultas en menos de un día hábil.
 ## Productos propios
 
 - [Vialto](https://vialto.uno/): software de gestión para empresas de transporte y logística (viajes, combustible, facturación, cuenta corriente, mantenimiento).
-- [Faktia](https://facturador.capasso.tech/): facturación electrónica conectada con ARCA, con API pública y webhooks.
+- [Faktia](https://faktia.com.ar/): facturación electrónica conectada con ARCA, con API pública y webhooks.
 - [GymFuze](https://gymfuzeapp.web.app/): gestión de gimnasios (alumnos, cuotas, rutinas y app para alumnos).
 
 ## Páginas
