@@ -1,14 +1,14 @@
 import { Link } from "react-router-dom";
-import { ArrowUpRight, Bot, Code2, Users, Wrench } from "lucide-react";
+import { ArrowUpRight, LayoutDashboard, Plug, Receipt, Smartphone } from "lucide-react";
 import { useReveal } from "@/hooks/useReveal";
 import { trackEvent } from "@/lib/analytics";
 import { seguirCursor } from "./contacto";
 
 const SERVICIOS = [
-  { icono: Code2, titulo: "Software a medida", linea: "Hecho para cómo trabaja tu empresa." },
-  { icono: Bot, titulo: "Automatización e IA", linea: "Que lo repetitivo se haga solo." },
-  { icono: Wrench, titulo: "Mantenimiento", linea: "Cuidamos lo que ya tenés funcionando." },
-  { icono: Users, titulo: "Equipo dedicado", linea: "Desarrolladores en tu equipo, sin contratar." },
+  { icono: LayoutDashboard, titulo: "Sistemas de gestión", linea: "Ventas, stock y clientes en un solo lugar." },
+  { icono: Receipt, titulo: "Facturación electrónica", linea: "Conectada con ARCA." },
+  { icono: Smartphone, titulo: "Apps y webs", linea: "Para tus clientes o tu equipo." },
+  { icono: Plug, titulo: "Integraciones", linea: "Mercado Libre, Mercado Pago y lo que ya usás." },
 ];
 
 const WhatWeDo = () => {
@@ -21,7 +21,7 @@ const WhatWeDo = () => {
           <div>
             <p className="cx-label reveal">Qué hacemos</p>
             <h2 className="cx-display cx-title-lg reveal reveal-delay-1 mt-5">
-              Tecnología que <span className="cx-gradient-text">trabaja por vos.</span>
+              Si lo necesitás, <span className="cx-gradient-text">lo hacemos.</span>
             </h2>
           </div>
           <Link
@@ -39,7 +39,7 @@ const WhatWeDo = () => {
             <article
               key={titulo}
               onPointerMove={seguirCursor}
-              className={`cx-card reveal reveal-delay-${i + 1} flex min-h-[320px] flex-col justify-between p-8`}
+              className={`cx-card reveal reveal-delay-${i + 1} flex min-h-[260px] flex-col justify-between p-8`}
             >
               <div className="flex items-start justify-between">
                 <span className="flex h-14 w-14 items-center justify-center rounded-2xl border border-capasso-primary/40 bg-capasso-primary/10 text-capasso-primary">

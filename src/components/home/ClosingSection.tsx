@@ -1,11 +1,9 @@
-import { ArrowRight, CalendarDays, Check } from "lucide-react";
+import { ArrowRight, CalendarDays } from "lucide-react";
 import ContactForm from "@/components/ContactForm";
 import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 import { useReveal } from "@/hooks/useReveal";
 import NetworkTexture from "./NetworkTexture";
 import { abrirAgenda, abrirWhatsApp } from "./contacto";
-
-const PROMESAS = ["Sin tecnicismos", "Avances desde el principio", "Sabés siempre qué pasa"];
 
 const ClosingSection = () => {
   const sectionRef = useReveal<HTMLElement>();
@@ -30,13 +28,12 @@ const ClosingSection = () => {
 
       <div className="cx-content relative">
         <h2 className="cx-display cx-title-xl reveal max-w-[13ch]">
-          El software se adapta a tu empresa. <span className="cx-gradient-text">No al revés.</span>
+          Contanos <span className="cx-gradient-text">qué necesitás.</span>
         </h2>
 
-        <div className="mt-20 grid gap-14 lg:grid-cols-2 lg:gap-20">
+        <div className="mt-14 grid gap-14 lg:grid-cols-2 lg:gap-20">
           <div className="reveal reveal-delay-1">
-            <p className="cx-display text-[clamp(28px,3vw,44px)] font-bold leading-tight">Contanos qué hacen a mano hoy.</p>
-            <p className="mt-4 text-lg text-capasso-muted md:text-xl">Te respondemos en menos de un día hábil.</p>
+            <p className="text-lg text-capasso-muted md:text-xl">Te respondemos en menos de un día hábil.</p>
 
             <div className="mt-10 flex flex-wrap gap-4">
               <button
@@ -53,17 +50,6 @@ const ClosingSection = () => {
                 <ArrowRight className="cx-arrow h-5 w-5" />
               </button>
             </div>
-
-            <ul className="mt-12 space-y-4">
-              {PROMESAS.map((p) => (
-                <li key={p} className="flex items-center gap-4 text-lg text-white/80">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-capasso-primary/15 text-capasso-primary">
-                    <Check className="h-4 w-4" strokeWidth={3} />
-                  </span>
-                  {p}
-                </li>
-              ))}
-            </ul>
           </div>
 
           <div className="cx-form reveal reveal-delay-2 rounded-[28px] border border-white/10 bg-capasso-ink-2/80 p-6 backdrop-blur md:p-10">
