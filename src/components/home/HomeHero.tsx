@@ -42,9 +42,20 @@ const HomeHero = () => {
           Desde Paraná para toda Argentina
         </span>
 
-        <h1 className="cx-display cx-title-xl mt-8">
-          <span className="cx-rise block" style={demora(1.05)}>Software a medida</span>
-          <span className="cx-rise cx-gradient-text block pb-[0.08em]" style={demora(1.2)}>para tu empresa.</span>
+        <h1 className="cx-display cx-titular mt-8">
+          <span className="cx-rise block whitespace-nowrap pb-[0.34em]" style={demora(1.05)}>
+            Software{" "}
+            <span className="cx-medida">
+              a medida
+              {/* Cinta métrica que sale del estuche y mide "a medida" */}
+              <span className="cx-metro" aria-hidden="true">
+                <span className="cx-metro-estuche" />
+                <span className="cx-metro-cinta" />
+                <span className="cx-metro-gancho" />
+              </span>
+            </span>
+          </span>
+          <span className="cx-rise block pb-[0.08em]" style={demora(1.2)}>para tu empresa.</span>
         </h1>
 
         <p className="cx-rise mt-8 max-w-2xl text-lg leading-snug text-capasso-muted md:text-2xl" style={demora(1.4)}>
