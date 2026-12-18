@@ -49,7 +49,7 @@ const CaseDetail = () => {
   };
 
   return (
-    <div className="min-h-screen bg-capasso-dark text-capasso-light">
+    <div className="claro min-h-screen">
       <Header />
       <main>
         <section className="bg-capasso-secondary/20 pt-32 pb-16">

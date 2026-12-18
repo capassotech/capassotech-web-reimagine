@@ -786,14 +786,11 @@
 }
 .cx ::selection { background: var(--cx-cyan); color: #fff; }
 
-.cx .cx-display { color: var(--cx-text); font-weight: 700; letter-spacing: -0.025em; line-height: 1.08; }
-.cx .cx-title-xl { font-size: clamp(38px, 5.4vw, 72px); }
-.cx .cx-title-lg { font-size: clamp(32px, 4vw, 52px); }
-.cx .cx-title-md { font-size: clamp(28px, 3.2vw, 42px); }
+.cx .cx-display { color: var(--cx-text); }
 .cx .cx-gradient-text { background: none; -webkit-text-fill-color: currentColor; color: var(--cx-link); }
 
 .cx .cx-pill { border-color: var(--cx-line); background: var(--cx-bg-2); color: var(--cx-text); text-transform: none; letter-spacing: 0; font-size: 14px; }
-.cx .cx-live { box-shadow: none; animation: none; }
+.cx .cx-live { box-shadow: 0 0 0 4px rgba(73, 181, 231, 0.18); }
 .cx .cx-label { color: var(--cx-link); font-size: 13px; letter-spacing: 0.12em; }
 
 .cx .cx-btn { min-height: 52px; padding: 0 26px; border-radius: 10px; font-weight: 600; }
@@ -805,15 +802,16 @@
 .cx .cx-btn-ghost::before { background: var(--cx-bg-2); }
 .cx .cx-btn-ghost:hover { color: var(--cx-text); border-color: var(--cx-text); }
 
-/* Sin efectos llamativos */
-.cx .cx-axis, .cx .cx-axis-tick, .cx .cx-veil, .cx .cx-trazo, .cx .cx-texture { display: none; }
+/* Efectos adaptados al fondo claro */
+.cx .cx-axis, .cx .cx-axis-tick { display: none; }
+.cx .cx-veil { background: var(--cx-bg-2); }
+.cx .cx-texture { mix-blend-mode: multiply; }
 .cx .cx-content { padding-left: clamp(20px, 6vw, 96px); padding-right: clamp(20px, 6vw, 96px); max-width: 1320px; margin-left: auto; margin-right: auto; }
-.cx .cx-rise { transform: translateY(12px); animation-duration: 0.6s; }
-.cx .reveal { transform: translateY(16px); }
-.cx .cx-outline { -webkit-text-stroke-color: #c9d1db; }
+.cx .cx-outline { -webkit-text-stroke-color: #b9c4d0; }
+.cx .cx-outline:hover { -webkit-text-stroke-color: var(--cx-cyan); }
 
 .cx .cx-card { background: #fff; border-color: var(--cx-line); border-radius: 16px; box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04); }
-.cx .cx-card::before { display: none; }
+.cx .cx-card::before { background: radial-gradient(420px circle at var(--mx) var(--my), rgba(73, 181, 231, 0.12), transparent 60%); }
 .cx .cx-card:hover { transform: none; border-color: #b9c4d0; box-shadow: 0 8px 24px -12px rgba(16, 24, 40, 0.18); }
 
 /* Clases de color de Tailwind pensadas para fondo oscuro */
@@ -841,6 +839,34 @@
 .cx .cx-form p { color: var(--cx-muted); }
 .cx .cx-form input:-webkit-autofill,
 .cx .cx-form textarea:-webkit-autofill { -webkit-box-shadow: 0 0 0 1000px #fff inset; box-shadow: 0 0 0 1000px #fff inset; -webkit-text-fill-color: var(--cx-text); }
+
+/* ══════════════════════════════════
+   PÁGINAS INTERNAS EN CLARO (12-2026)
+   Servicios, Casos, Caso, Agenda y nota del blog.
+   Pisa las clases pensadas para fondo oscuro.
+══════════════════════════════════ */
+.claro { background: #fff; color: #16191f; }
+.claro h1, .claro h2 { font-family: 'Montserrat', 'Plus Jakarta Sans', sans-serif; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; }
+@media (min-width: 768px) {
+  .claro h1.md\:text-5xl { font-size: 4rem; }
+  .claro h2.md\:text-4xl { font-size: 2.75rem; }
+}
+.claro .bg-capasso-dark { background-color: #fff; }
+.claro .bg-capasso-secondary\/20, .claro .bg-capasso-secondary\/30 { background-color: #f4f7fa; }
+.claro .bg-capasso-secondary\/60, .claro .bg-capasso-secondary\/70 { background-color: #fff; }
+.claro .border-capasso-gray\/40, .claro .border-capasso-gray\/60 { border-color: #e2e7ed; }
+.claro .shadow-black\/10 { --tw-shadow-color: rgba(16, 24, 40, 0.06); --tw-shadow: var(--tw-shadow-colored); }
+.claro .text-white, .claro .text-capasso-light { color: #16191f; }
+.claro .text-capasso-light\/80, .claro .text-capasso-light\/75 { color: #3d4652; }
+.claro .text-capasso-light\/70, .claro .text-capasso-light\/60 { color: #5a6472; }
+.claro .text-capasso-primary, .claro .text-capasso-primary\/70 { color: #13729f; }
+.claro .hover\:text-white:hover { color: #16191f; }
+.claro .en-color .text-white { color: #fff; }
+.claro .en-color .text-white\/90, .claro .en-color .text-white\/80 { color: rgba(255, 255, 255, 0.9); }
+.claro .btn-primary { background-color: #16191f; color: #fff; border-radius: 10px; }
+.claro .btn-primary:hover { background-color: #13729f; box-shadow: none; }
+.claro .btn-secondary { background-color: #fff; color: #16191f; border: 1px solid #c9d1db; border-radius: 10px; }
+.claro .btn-secondary:hover { background-color: #f4f7fa; color: #16191f; border-color: #16191f; }
 
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee,

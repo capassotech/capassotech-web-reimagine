@@ -19,7 +19,7 @@ const Fila = ({ palabras, invertida = false, rellena = false }: { palabras: stri
             <span key={`${copia}-${p}`} className="flex items-center">
               <span
                 className={`cx-display whitespace-nowrap text-[clamp(44px,7.5vw,120px)] ${
-                  rellena ? "text-white/[0.08] transition-colors duration-300 hover:text-white" : "cx-outline"
+                  rellena ? "text-[#16191f]/[0.07] transition-colors duration-300 hover:text-[#13729f]" : "cx-outline"
                 }`}
               >
                 {p}
@@ -34,7 +34,7 @@ const Fila = ({ palabras, invertida = false, rellena = false }: { palabras: stri
 );
 
 const SystemsMarquee = () => (
-  <section className="relative border-y border-white/10 py-14 md:py-20" aria-label="Sistemas que desarrollamos">
+  <section className="relative border-y border-[#e2e7ed] py-14 md:py-20" aria-label="Sistemas que desarrollamos">
     <p className="cx-label mb-8 text-center">Lo que construimos</p>
     <div
       className="flex flex-col gap-2"

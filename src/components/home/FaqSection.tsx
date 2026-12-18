@@ -6,7 +6,7 @@ const FaqSection = () => {
   const sectionRef = useReveal<HTMLElement>();
 
   return (
-    <section id="preguntas" ref={sectionRef} className="relative py-20 md:py-28">
+    <section id="preguntas" ref={sectionRef} className="relative py-28 md:py-40">
       <div className="cx-content grid gap-14 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <p className="cx-label reveal">Preguntas frecuentes</p>

@@ -74,7 +74,7 @@ const ServicesSection = () => {
                   </div>
 
                   {/* Back */}
-                  <div className="flip-card-back">
+                  <div className="flip-card-back en-color">
                     <h3 className="mb-4 text-base font-extrabold text-white">{s.title}</h3>
                     <ul className="space-y-2">
                       {s.features.map((f) => (
@@ -94,7 +94,7 @@ const ServicesSection = () => {
 
         {/* CTA banner */}
         <div
-          className="reveal mt-12 flex flex-col items-center justify-between gap-6 rounded-2xl p-8 text-center md:flex-row md:text-left"
+          className="en-color reveal mt-12 flex flex-col items-center justify-between gap-6 rounded-2xl p-8 text-center md:flex-row md:text-left"
           style={{ background: "linear-gradient(135deg, #49b5e7 0%, #216AD9 100%)" }}
         >
           <div>

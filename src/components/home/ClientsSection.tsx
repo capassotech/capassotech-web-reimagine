@@ -16,59 +16,70 @@ const CLIENTES = [
 
 const ClientsSection = () => {
   const sectionRef = useReveal<HTMLElement>();
-
   return (
-    <section id="casos-exito" ref={sectionRef} className="relative border-b border-[#e2e7ed] py-20 md:py-24">
+    <section id="casos-exito" ref={sectionRef} className="relative overflow-hidden py-24 md:py-32">
       <div className="cx-content">
-        <div className="flex flex-wrap items-end justify-between gap-6">
+        <div>
           <div>
             <p className="cx-label reveal">Clientes</p>
-            <h2 className="cx-display cx-title-md reveal reveal-delay-1 mt-4">Empresas que confían en nosotros.</h2>
+            <h2 className="cx-display cx-title-lg reveal reveal-delay-1 mt-5">
+              Ya confían <span className="cx-gradient-text">en nosotros.</span>
+            </h2>
           </div>
-          <Link
-            to="/portafolio"
-            onClick={() => trackEvent("portfolio_click", { location: "home_clients" })}
-            className="reveal group inline-flex items-center gap-2 font-semibold text-[#13729f] hover:underline"
-          >
-            Ver proyectos
-            <ArrowUpRight className="h-5 w-5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-          </Link>
         </div>
+      </div>
 
-        <ul className="reveal reveal-delay-2 mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-7">
-          {CLIENTES.map((c) => {
+      {/* Logos en movimiento */}
+      <div
+        className="reveal group mt-16 overflow-hidden py-3"
+        style={{
+          maskImage: "linear-gradient(to right, transparent, #000 10%, #000 90%, transparent)",
+          WebkitMaskImage: "linear-gradient(to right, transparent, #000 10%, #000 90%, transparent)",
+        }}
+      >
+        <div className="flex w-max animate-marquee gap-5 group-hover:[animation-play-state:paused]">
+          {[...CLIENTES, ...CLIENTES].map((c, i) => {
+            const clase =
+              "flex h-28 w-56 shrink-0 items-center justify-center rounded-2xl border border-[#e2e7ed] bg-[#fff] p-6 shadow-[0_1px_2px_rgba(16,24,40,0.04)] transition-all duration-500 hover:-translate-y-1 hover:border-[#b9c4d0] hover:shadow-[0_10px_30px_-14px_rgba(16,24,40,0.25)] md:h-32 md:w-72";
             const img = c.texto ? (
               <span className="flex h-full w-full flex-col items-center justify-center gap-1">
                 <img src={c.logo} alt="" className="min-h-0 w-full flex-1 object-contain" loading="lazy" />
-                <span className="font-display text-xs font-bold tracking-[0.2em] text-[#16191f]">{c.texto}</span>
+                <span className="font-display text-sm font-bold tracking-[0.2em] text-[#16191f]">{c.texto}</span>
               </span>
             ) : (
               <img src={c.logo} alt={c.nombre} className="max-h-full w-full object-contain" loading="lazy" />
             );
-            const clase =
-              "flex h-24 items-center justify-center rounded-xl border border-[#e2e7ed] bg-[#fff] p-4 transition-shadow duration-300 hover:shadow-[0_6px_20px_rgba(22,25,31,0.08)]";
-            return (
-              <li key={c.nombre}>
-                {c.url ? (
-                  <a
-                    href={c.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={clase}
-                    title={c.nombre}
-                    onClick={() => trackEvent("client_logo_click", { client: c.nombre })}
-                  >
-                    {img}
-                  </a>
-                ) : (
-                  <div className={clase} title={c.nombre}>
-                    {img}
-                  </div>
-                )}
-              </li>
+            return c.url ? (
+              <a
+                key={`${c.nombre}-${i}`}
+                href={c.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={clase}
+                aria-hidden={i >= CLIENTES.length || undefined}
+                tabIndex={i >= CLIENTES.length ? -1 : undefined}
+                onClick={() => trackEvent("client_logo_click", { client: c.nombre })}
+              >
+                {img}
+              </a>
+            ) : (
+              <div key={`${c.nombre}-${i}`} className={clase} aria-hidden={i >= CLIENTES.length || undefined}>
+                {img}
+              </div>
             );
           })}
-        </ul>
+        </div>
+      </div>
+
+      <div className="cx-content mt-12">
+        <Link
+          to="/portafolio"
+          onClick={() => trackEvent("portfolio_click", { location: "home_clients" })}
+          className="group inline-flex items-center gap-2 text-lg font-semibold text-[#13729f] transition-colors hover:text-[#16191f]"
+        >
+          Ver proyectos
+          <ArrowUpRight className="h-5 w-5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+        </Link>
       </div>
     </section>
   );

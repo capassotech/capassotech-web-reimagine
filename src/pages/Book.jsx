@@ -13,7 +13,7 @@ const Book = () => {
   });
 
   return (
-    <div className="min-h-screen bg-capasso-dark text-capasso-light">
+    <div className="claro min-h-screen">
       <Header />
       <main className="pt-32 pb-20">
         <div className="container mx-auto px-4 text-center">

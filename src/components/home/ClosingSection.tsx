@@ -2,15 +2,27 @@ import { ArrowRight, CalendarDays } from "lucide-react";
 import ContactForm from "@/components/ContactForm";
 import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 import { useReveal } from "@/hooks/useReveal";
+import NetworkTexture from "./NetworkTexture";
 import { abrirAgenda, abrirWhatsApp } from "./contacto";
 
 const ClosingSection = () => {
   const sectionRef = useReveal<HTMLElement>();
 
   return (
-    <section id="contacto" ref={sectionRef} className="relative overflow-hidden border-t border-[#e2e7ed] bg-[#f4f7fa] py-20 md:py-28">
+    <section id="contacto" ref={sectionRef} className="relative overflow-hidden border-t border-[#e2e7ed] bg-[#f4f7fa] py-28 md:py-40">
+      <NetworkTexture
+        variant="circuit"
+        seed={21}
+        className="bottom-0 left-0 h-[70%] w-full opacity-30"
+        style={{
+          maskImage: "linear-gradient(to top, #000 10%, transparent 80%)",
+          WebkitMaskImage: "linear-gradient(to top, #000 10%, transparent 80%)",
+        }}
+      />
+      <div className="cx-axis" aria-hidden="true" />
+
       <div className="cx-content relative">
-        <h2 className="cx-display cx-title-lg reveal max-w-[14ch]">
+        <h2 className="cx-display cx-title-xl reveal max-w-[13ch]">
           Contanos <span className="cx-gradient-text">qué necesitás.</span>
         </h2>
 
@@ -35,7 +47,7 @@ const ClosingSection = () => {
             </div>
           </div>
 
-          <div className="cx-form reveal reveal-delay-2 rounded-2xl border border-[#e2e7ed] bg-[#fff] p-6 shadow-[0_10px_30px_rgba(22,25,31,0.06)] md:p-10">
+          <div className="cx-form reveal reveal-delay-2 rounded-[28px] border border-[#e2e7ed] bg-[#fff] p-6 md:p-10">
             <ContactForm context="home" />
           </div>
         </div>
