@@ -5,7 +5,6 @@ import Footer from "@/components/Footer";
 import StickyCTA from "@/components/StickyCTA";
 import HomeHero from "@/components/home/HomeHero";
 import WhatWeDo from "@/components/home/WhatWeDo";
-import SystemsMarquee from "@/components/home/SystemsMarquee";
 import StepsSection from "@/components/home/StepsSection";
 import ClientsSection from "@/components/home/ClientsSection";
 import ClosingSection from "@/components/home/ClosingSection";
@@ -64,10 +63,9 @@ const Home = () => {
       <Header />
       <main>
         <HomeHero />
+        <ClientsSection />
         <WhatWeDo />
         <StepsSection />
-        <ClientsSection />
-        <SystemsMarquee />
         <FaqSection />
         <ClosingSection />
       </main>

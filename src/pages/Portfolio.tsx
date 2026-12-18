@@ -5,7 +5,6 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import StickyCTA from "@/components/StickyCTA";
 import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
-import NetworkTexture from "@/components/home/NetworkTexture";
 import { abrirAgenda, abrirWhatsApp, seguirCursor } from "@/components/home/contacto";
 import { portfolioItems, type PortfolioItem } from "@/data/portfolio";
 import { trackEvent } from "@/lib/analytics";
@@ -129,23 +128,7 @@ const Portfolio = () => {
       <Header />
       <main>
         {/* ── Encabezado ── */}
-        <section className="relative overflow-hidden pb-20 pt-40 md:pb-28 md:pt-48">
-          <div
-            className="pointer-events-none absolute -right-[10%] -top-[20%] h-[60vmax] w-[60vmax] rounded-full opacity-40 blur-[120px]"
-            style={{ background: "radial-gradient(circle, rgba(73,181,231,0.45) 0%, rgba(33,106,217,0.15) 45%, transparent 70%)" }}
-            aria-hidden="true"
-          />
-          <NetworkTexture
-            variant="network"
-            seed={5}
-            className="right-0 top-0 h-full w-[min(65%,900px)] opacity-50"
-            style={{
-              maskImage: "radial-gradient(70% 70% at 70% 40%, #000 15%, transparent 75%)",
-              WebkitMaskImage: "radial-gradient(70% 70% at 70% 40%, #000 15%, transparent 75%)",
-            }}
-          />
-          <div className="cx-axis" aria-hidden="true" />
-
+        <section className="relative overflow-hidden border-b border-[#e2e7ed] bg-[linear-gradient(180deg,#f4f7fa_0%,#ffffff_100%)] pb-16 pt-36 md:pb-20 md:pt-44">
           <div className="cx-content relative">
             <span className="cx-pill cx-rise" style={demora(0.1)}>
               <span className="cx-live" aria-hidden="true" />
@@ -204,32 +187,6 @@ const Portfolio = () => {
                   </article>
                 );
               })}
-            </div>
-          </div>
-        </section>
-
-        {/* ── Cinta con todos los nombres ── */}
-        <section className="border-y border-white/10 py-10 md:py-14" aria-hidden="true">
-          <div
-            className="cx-marquee overflow-hidden"
-            style={{
-              maskImage: "linear-gradient(to right, transparent, #000 8%, #000 92%, transparent)",
-              WebkitMaskImage: "linear-gradient(to right, transparent, #000 8%, #000 92%, transparent)",
-            }}
-          >
-            <div className="cx-marquee-track">
-              {[0, 1].map((copia) => (
-                <div key={copia} className="flex shrink-0 items-center">
-                  {portfolioItems.map((p) => (
-                    <span key={`${copia}-${p.slug}`} className="flex items-center">
-                      <span className="cx-display cx-outline whitespace-nowrap text-[clamp(40px,6vw,96px)]">
-                        {partirTitulo(p.title).nombre}
-                      </span>
-                      <span className="mx-[0.5em] h-3 w-3 shrink-0 rounded-full bg-capasso-primary" />
-                    </span>
-                  ))}
-                </div>
-              ))}
             </div>
           </div>
         </section>
@@ -311,19 +268,9 @@ const Portfolio = () => {
         </section>
 
         {/* ── Cierre ── */}
-        <section ref={cierreRef} className="relative overflow-hidden py-28 md:py-40">
-          <NetworkTexture
-            variant="circuit"
-            seed={21}
-            className="bottom-0 left-0 h-[70%] w-full opacity-30"
-            style={{
-              maskImage: "linear-gradient(to top, #000 10%, transparent 80%)",
-              WebkitMaskImage: "linear-gradient(to top, #000 10%, transparent 80%)",
-            }}
-          />
-          <div className="cx-axis" aria-hidden="true" />
+        <section ref={cierreRef} className="relative overflow-hidden border-t border-[#e2e7ed] bg-[#f4f7fa] py-20 md:py-28">
           <div className="cx-content relative">
-            <h2 className="cx-display cx-title-xl reveal max-w-[12ch]">
+            <h2 className="cx-display cx-title-lg reveal max-w-[14ch]">
               ¿El próximo <span className="cx-gradient-text">es el tuyo?</span>
             </h2>
             <p className="reveal reveal-delay-1 mt-8 max-w-xl text-lg text-capasso-muted md:text-2xl">

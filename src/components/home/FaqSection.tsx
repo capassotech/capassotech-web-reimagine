@@ -6,7 +6,7 @@ const FaqSection = () => {
   const sectionRef = useReveal<HTMLElement>();
 
   return (
-    <section id="preguntas" ref={sectionRef} className="relative py-28 md:py-40">
+    <section id="preguntas" ref={sectionRef} className="relative py-20 md:py-28">
       <div className="cx-content grid gap-14 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <p className="cx-label reveal">Preguntas frecuentes</p>
@@ -22,7 +22,7 @@ const FaqSection = () => {
                 <h3 className="cx-display text-[clamp(19px,1.6vw,24px)] font-bold leading-snug text-white/85 transition-colors group-hover:text-white group-open:text-white">
                   {pregunta}
                 </h3>
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/15 text-capasso-primary transition-all duration-300 group-open:rotate-45 group-open:border-capasso-primary group-open:bg-capasso-primary group-open:text-capasso-ink">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/15 text-capasso-primary transition-all duration-300 group-open:rotate-45 group-open:border-capasso-primary group-open:bg-capasso-primary group-open:text-[#fff]">
                   <Plus className="h-5 w-5" />
                 </span>
               </summary>

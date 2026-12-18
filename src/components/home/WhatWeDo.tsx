@@ -15,7 +15,7 @@ const WhatWeDo = () => {
   const sectionRef = useReveal<HTMLElement>();
 
   return (
-    <section id="servicios" ref={sectionRef} className="relative py-28 md:py-40">
+    <section id="servicios" ref={sectionRef} className="relative py-20 md:py-28">
       <div className="cx-content">
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
           <div>
@@ -27,28 +27,28 @@ const WhatWeDo = () => {
           <Link
             to="/servicios"
             onClick={() => trackEvent("services_click", { location: "home" })}
-            className="reveal reveal-delay-2 group inline-flex shrink-0 items-center gap-2 text-lg font-semibold text-white/70 transition-colors hover:text-capasso-primary"
+            className="reveal reveal-delay-2 group inline-flex shrink-0 items-center gap-2 font-semibold text-[#13729f] hover:underline"
           >
             Ver servicios
             <ArrowUpRight className="h-5 w-5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
           </Link>
         </div>
 
-        <div className="mt-16 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
           {SERVICIOS.map(({ icono: Icono, titulo, linea }, i) => (
             <article
               key={titulo}
               onPointerMove={seguirCursor}
-              className={`cx-card reveal reveal-delay-${i + 1} flex min-h-[260px] flex-col justify-between p-8`}
+              className={`cx-card reveal reveal-delay-${i + 1} flex min-h-[220px] flex-col justify-between p-8`}
             >
               <div className="flex items-start justify-between">
-                <span className="flex h-14 w-14 items-center justify-center rounded-2xl border border-capasso-primary/40 bg-capasso-primary/10 text-capasso-primary">
+                <span className="flex h-14 w-14 items-center justify-center rounded-xl bg-[#eaf5fb] text-[#13729f]">
                   <Icono className="h-7 w-7" strokeWidth={1.6} />
                 </span>
-                <span className="font-mono text-sm font-bold text-white/30">0{i + 1}</span>
+                
               </div>
               <div>
-                <h3 className="cx-display text-[clamp(26px,2.2vw,34px)] font-bold leading-[1.05]">{titulo}</h3>
+                <h3 className="cx-display text-[clamp(22px,1.8vw,26px)] font-bold leading-[1.05]">{titulo}</h3>
                 <p className="mt-3 text-lg text-capasso-muted">{linea}</p>
               </div>
             </article>

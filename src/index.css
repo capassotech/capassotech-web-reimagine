@@ -768,6 +768,80 @@
   -webkit-text-fill-color: #fff;
 }
 
+/* ══════════════════════════════════
+   TEMA CLARO Y SOBRIO (12-2026)
+   Fondo blanco, texto casi negro del logo, celeste como acento.
+   Pisa el tema oscuro de arriba para las páginas .cx (inicio y portafolio).
+══════════════════════════════════ */
+.cx {
+  --cx-bg: #ffffff;
+  --cx-bg-2: #f4f7fa;
+  --cx-text: #16191f;
+  --cx-muted: #5a6472;
+  --cx-line: #e2e7ed;
+  --cx-link: #13729f;
+  --cx-ink: var(--cx-bg);
+  background: var(--cx-bg);
+  color: var(--cx-text);
+}
+.cx ::selection { background: var(--cx-cyan); color: #fff; }
+
+.cx .cx-display { color: var(--cx-text); font-weight: 700; letter-spacing: -0.025em; line-height: 1.08; }
+.cx .cx-title-xl { font-size: clamp(38px, 5.4vw, 72px); }
+.cx .cx-title-lg { font-size: clamp(32px, 4vw, 52px); }
+.cx .cx-title-md { font-size: clamp(28px, 3.2vw, 42px); }
+.cx .cx-gradient-text { background: none; -webkit-text-fill-color: currentColor; color: var(--cx-link); }
+
+.cx .cx-pill { border-color: var(--cx-line); background: var(--cx-bg-2); color: var(--cx-text); text-transform: none; letter-spacing: 0; font-size: 14px; }
+.cx .cx-live { box-shadow: none; animation: none; }
+.cx .cx-label { color: var(--cx-link); font-size: 13px; letter-spacing: 0.12em; }
+
+.cx .cx-btn { min-height: 52px; padding: 0 26px; border-radius: 10px; font-weight: 600; }
+.cx .cx-btn:hover { transform: none; }
+.cx .cx-btn-primary { background: var(--cx-text); color: #fff; }
+.cx .cx-btn-primary::before { background: var(--cx-link); }
+.cx .cx-btn-primary:hover { box-shadow: none; color: #fff; }
+.cx .cx-btn-ghost { border: 1px solid #c9d1db; color: var(--cx-text); background: #fff; }
+.cx .cx-btn-ghost::before { background: var(--cx-bg-2); }
+.cx .cx-btn-ghost:hover { color: var(--cx-text); border-color: var(--cx-text); }
+
+/* Sin efectos llamativos */
+.cx .cx-axis, .cx .cx-axis-tick, .cx .cx-veil, .cx .cx-trazo, .cx .cx-texture { display: none; }
+.cx .cx-content { padding-left: clamp(20px, 6vw, 96px); padding-right: clamp(20px, 6vw, 96px); max-width: 1320px; margin-left: auto; margin-right: auto; }
+.cx .cx-rise { transform: translateY(12px); animation-duration: 0.6s; }
+.cx .reveal { transform: translateY(16px); }
+.cx .cx-outline { -webkit-text-stroke-color: #c9d1db; }
+
+.cx .cx-card { background: #fff; border-color: var(--cx-line); border-radius: 16px; box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04); }
+.cx .cx-card::before { display: none; }
+.cx .cx-card:hover { transform: none; border-color: #b9c4d0; box-shadow: 0 8px 24px -12px rgba(16, 24, 40, 0.18); }
+
+/* Clases de color de Tailwind pensadas para fondo oscuro */
+.cx .bg-capasso-ink-2 { background-color: var(--cx-bg-2); }
+.cx .text-capasso-muted { color: var(--cx-muted); }
+.cx .text-capasso-primary { color: var(--cx-link); }
+.cx .text-white { color: var(--cx-text); }
+.cx .text-white\/90, .cx .text-white\/85, .cx .text-white\/80 { color: #2a313b; }
+.cx .text-white\/75, .cx .text-white\/70 { color: #3d4652; }
+.cx .text-white\/60, .cx .text-white\/55, .cx .text-white\/50 { color: var(--cx-muted); }
+.cx .text-white\/30, .cx .text-white\/25 { color: #9aa4b1; }
+.cx .border-white\/10, .cx .border-white\/15, .cx .border-white\/20 { border-color: var(--cx-line); }
+.cx .bg-white\/5 { background-color: var(--cx-bg-2); }
+.cx .hover\:text-white:hover { color: var(--cx-text); }
+.cx .text-capasso-ink { color: #fff; }
+.cx .bg-capasso-primary { background-color: var(--cx-link); }
+.cx .border-capasso-primary { border-color: var(--cx-link); }
+
+/* Formulario en tema claro */
+.cx .cx-form { background: #fff !important; border-color: var(--cx-line) !important; box-shadow: 0 8px 30px -16px rgba(16, 24, 40, 0.2); backdrop-filter: none; }
+.cx .cx-form .field-input { background: #fff; border-color: #cfd6df; color: var(--cx-text); }
+.cx .cx-form .field-input::placeholder { color: #9aa4b1; }
+.cx .cx-form .field-input:focus { border-color: var(--cx-link); box-shadow: 0 0 0 3px rgba(19, 114, 159, 0.15); }
+.cx .cx-form label { color: var(--cx-text) !important; }
+.cx .cx-form p { color: var(--cx-muted); }
+.cx .cx-form input:-webkit-autofill,
+.cx .cx-form textarea:-webkit-autofill { -webkit-box-shadow: 0 0 0 1000px #fff inset; box-shadow: 0 0 0 1000px #fff inset; -webkit-text-fill-color: var(--cx-text); }
+
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee,
   .cx-marquee-track {

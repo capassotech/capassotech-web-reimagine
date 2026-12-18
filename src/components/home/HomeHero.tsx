@@ -1,77 +1,40 @@
-import type { MouseEvent } from "react";
-import { ArrowDown, ArrowRight } from "lucide-react";
+import { ArrowRight, Building2, CheckCircle2, FolderCheck, MapPin } from "lucide-react";
 import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
-import ParticleField from "./ParticleField";
-import NetworkTexture from "./NetworkTexture";
+import { getYearsOfExperience, PROJECTS_DELIVERED } from "@/lib/experience";
 import { abrirWhatsApp } from "./contacto";
 
-// La cortina se abre en ~0,9 s: el texto entra apenas empieza a abrirse, para no demorar el LCP.
-const demora = (s: number) => ({ animationDelay: `${Math.max(0, s - 0.55)}s` });
+// Tema claro y sobrio: texto a la izquierda, datos que dan confianza a la derecha.
+const demora = (s: number) => ({ animationDelay: `${s}s` });
 
 const HomeHero = () => {
-  const irAServicios = (e: MouseEvent<HTMLAnchorElement>) => {
-    e.preventDefault();
-    document.getElementById("servicios")?.scrollIntoView({ behavior: "smooth" });
-  };
+  const datos = [
+    { icono: Building2, valor: `${getYearsOfExperience()}+ años`, texto: "desarrollando software para empresas" },
+    { icono: FolderCheck, valor: `${PROJECTS_DELIVERED}+ proyectos`, texto: "entregados y en uso" },
+    { icono: MapPin, valor: "Paraná, Entre Ríos", texto: "equipo propio, para toda Argentina" },
+  ];
 
   return (
-    <section id="inicio" className="relative flex min-h-[100svh] items-center overflow-hidden">
-      {/* Cortina de entrada: se abre desde el centro */}
-      <div className="cx-veil cx-veil-l" aria-hidden="true" />
-      <div className="cx-veil cx-veil-r" aria-hidden="true" />
-      <div className="cx-trazo" aria-hidden="true" />
-
-      <ParticleField />
-
-      {/* Halo de luz y trama de red */}
-      <div
-        className="pointer-events-none absolute -right-[10%] top-[8%] h-[70vmax] w-[70vmax] rounded-full opacity-40 blur-[120px]"
-        style={{ background: "radial-gradient(circle, rgba(73,181,231,0.45) 0%, rgba(33,106,217,0.18) 40%, transparent 70%)" }}
-        aria-hidden="true"
-      />
-      <NetworkTexture
-        variant="network"
-        seed={11}
-        className="right-0 top-0 h-full w-[min(70%,1000px)] opacity-60"
-        style={{
-          maskImage: "radial-gradient(70% 70% at 70% 45%, #000 20%, transparent 75%)",
-          WebkitMaskImage: "radial-gradient(70% 70% at 70% 45%, #000 20%, transparent 75%)",
-        }}
-      />
-
-      <div className="cx-axis" aria-hidden="true" />
-
-      <div className="cx-content relative z-10 w-full pb-28 pt-36">
-        <div className="relative">
-          <span
-            className="cx-axis-tick top-[120px] hidden md:block"
-            style={{ left: "calc(-1 * clamp(20px, 4vw, 72px) - 4px)" }}
-            aria-hidden="true"
-          />
-
-          <span className="cx-pill cx-rise" style={demora(0.9)}>
+    <section id="inicio" className="relative overflow-hidden border-b border-[#e2e7ed] bg-[linear-gradient(180deg,#f4f7fa_0%,#ffffff_100%)]">
+      <div className="cx-content relative grid items-center gap-14 pb-20 pt-36 md:pb-28 md:pt-44 lg:grid-cols-[1.3fr_1fr] lg:gap-20">
+        <div>
+          <span className="cx-pill cx-rise" style={demora(0.05)}>
             <span className="cx-live" aria-hidden="true" />
-            Desde Paraná para toda Argentina
+            Desarrollo de software
           </span>
 
-          <h1 className="cx-display cx-title-xl mt-8">
-            <span className="cx-rise block" style={demora(1.05)}>Software a medida</span>
-            <span className="cx-rise cx-gradient-text block pb-[0.08em]" style={demora(1.2)}>para tu empresa.</span>
+          <h1 className="cx-display cx-title-xl cx-rise mt-7" style={demora(0.12)}>
+            Software a medida
+            <span className="cx-gradient-text block">para tu empresa.</span>
           </h1>
 
-          <p
-            className="cx-rise mt-8 max-w-2xl text-lg font-light leading-snug text-capasso-muted md:text-2xl"
-            style={demora(1.4)}
-          >
+          <p className="cx-rise mt-6 max-w-xl text-lg leading-relaxed text-capasso-muted md:text-xl" style={demora(0.2)}>
             Sistemas de gestión, facturación, apps y webs. Lo que necesites.
           </p>
 
-          <div className="cx-rise mt-10 flex flex-wrap gap-4" style={demora(1.55)}>
+          <div className="cx-rise mt-9 flex flex-wrap gap-3" style={demora(0.28)}>
             <button
               type="button"
-              onClick={() =>
-                abrirWhatsApp("hero", "Hola CapassoTech, quiero contarles qué necesito")
-              }
+              onClick={() => abrirWhatsApp("hero", "Hola CapassoTech, quiero contarles qué necesito")}
               className="cx-btn cx-btn-primary"
             >
               Contanos qué necesitás
@@ -83,19 +46,25 @@ const HomeHero = () => {
             </button>
           </div>
         </div>
-      </div>
 
-      <a
-        href="#servicios"
-        onClick={irAServicios}
-        className="cx-rise absolute bottom-8 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-white/50 transition-colors hover:text-capasso-primary"
-        style={demora(1.9)}
-      >
-        Qué hacemos
-        <span className="flex h-10 w-10 items-center justify-center rounded-full border border-current">
-          <ArrowDown className="h-4 w-4 animate-bounce" />
-        </span>
-      </a>
+        <ul className="cx-rise cx-card divide-y divide-[#e2e7ed] p-2" style={demora(0.35)}>
+          {datos.map(({ icono: Icono, valor, texto }) => (
+            <li key={valor} className="flex items-center gap-5 px-6 py-6">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#eaf5fb] text-[#13729f]">
+                <Icono className="h-6 w-6" strokeWidth={1.7} />
+              </span>
+              <div>
+                <p className="text-xl font-bold text-[#16191f]">{valor}</p>
+                <p className="text-capasso-muted">{texto}</p>
+              </div>
+            </li>
+          ))}
+          <li className="flex items-center gap-3 px-6 py-5 text-sm font-medium text-[#3d4652]">
+            <CheckCircle2 className="h-5 w-5 shrink-0 text-[#13729f]" strokeWidth={1.8} />
+            Te respondemos en menos de un día hábil.
+          </li>
+        </ul>
+      </div>
     </section>
   );
 };

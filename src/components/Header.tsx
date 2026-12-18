@@ -56,8 +56,8 @@ const Header = () => {
     <header
       className={`fixed left-0 right-0 top-0 z-50 transition-all duration-300 ${
         isScrolled
-          ? "bg-capasso-ink/90 backdrop-blur-md border-b border-white/10"
-          : "bg-capasso-ink/40 backdrop-blur-sm border-b border-transparent"
+          ? "bg-[#fff]/95 backdrop-blur-md border-b border-[#e2e7ed] shadow-[0_1px_2px_rgba(16,24,40,0.05)]"
+          : "bg-[#fff]/80 backdrop-blur-sm border-b border-transparent"
       }`}
     >
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
@@ -65,9 +65,9 @@ const Header = () => {
         {/* Logo */}
         <Link to="/" onClick={() => setIsMobileMenuOpen(false)} className="flex-shrink-0">
           <img
-            src="/logo-dark.png"
+            src="/logo-claro.png"
             alt="CapassoTech"
-            className="h-12 w-auto"
+            className="h-11 w-auto"
           />
         </Link>
 
@@ -79,13 +79,13 @@ const Header = () => {
                 <div key={item.label} className="group relative">
                   <button
                     type="button"
-                    className={"nav-link nav-link-inverted flex items-center gap-1"}
+                    className={"nav-link flex items-center gap-1"}
                   >
                     {item.label}
                     <ChevronDown className="h-3.5 w-3.5 transition-transform duration-200 group-hover:rotate-180" />
                   </button>
                   <div className="invisible absolute left-1/2 top-full w-56 -translate-x-1/2 pt-3 opacity-0 transition-all duration-200 group-hover:visible group-hover:opacity-100">
-                    <div className="rounded-2xl border border-white/10 bg-capasso-ink-2/95 p-2 shadow-2xl backdrop-blur-md">
+                    <div className="rounded-2xl border border-[#e2e7ed] bg-[#fff] p-2 shadow-[0_12px_32px_-12px_rgba(16,24,40,0.25)]">
                       {item.items.map((product) => (
                         <a
                           key={product.label}
@@ -93,7 +93,7 @@ const Header = () => {
                           target="_blank"
                           rel="noopener noreferrer"
                           onClick={() => trackEvent("product_click", { product: product.label, location: "header" })}
-                          className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-semibold text-white/80 transition-colors hover:bg-white/5 hover:text-capasso-primary"
+                          className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-semibold text-[#2a313b] transition-colors hover:bg-[#f4f7fa] hover:text-[#13729f]"
                         >
                           <img src={product.logo} alt="" className="h-7 w-7 shrink-0 rounded-md object-contain" />
                           {product.label}
@@ -109,7 +109,7 @@ const Header = () => {
               <Link
                 key={item.label}
                 to={item.path}
-                className={"nav-link nav-link-inverted"}
+                className={"nav-link"}
                 onClick={() => setIsMobileMenuOpen(false)}
               >
                 {item.label}
@@ -119,7 +119,7 @@ const Header = () => {
                 key={item.label}
                 href={`/#${item.target}`}
                 onClick={(e) => handleInternalNavigation(e, item.target)}
-                className={"nav-link nav-link-inverted"}
+                className={"nav-link"}
               >
                 {item.label}
               </a>
@@ -131,7 +131,7 @@ const Header = () => {
         <div className="hidden items-center gap-3 md:flex">
           <button
             onClick={() => handleWhatsApp("header")}
-            className="btn-primary inline-flex items-center gap-2 px-5 py-2.5 text-sm text-capasso-ink"
+            className="inline-flex items-center gap-2 rounded-[10px] bg-[#16191f] px-5 py-2.5 text-sm font-semibold text-[#fff] transition-colors hover:bg-[#13729f]"
           >
             <WhatsAppIcon className="h-4 w-4" />
             WhatsApp
@@ -144,15 +144,15 @@ const Header = () => {
           className="flex h-9 w-9 flex-col items-center justify-center gap-[5px] md:hidden"
           aria-label="Abrir menú"
         >
-          <span className={`h-[2px] w-5 rounded transition-all duration-300 bg-white ${isMobileMenuOpen ? "translate-y-[7px] rotate-45" : ""}`} />
-          <span className={`h-[2px] w-5 rounded transition-opacity duration-300 bg-white ${isMobileMenuOpen ? "opacity-0" : ""}`} />
-          <span className={`h-[2px] w-5 rounded transition-all duration-300 bg-white ${isMobileMenuOpen ? "-translate-y-[7px] -rotate-45" : ""}`} />
+          <span className={`h-[2px] w-5 rounded transition-all duration-300 bg-[#16191f] ${isMobileMenuOpen ? "translate-y-[7px] rotate-45" : ""}`} />
+          <span className={`h-[2px] w-5 rounded transition-opacity duration-300 bg-[#16191f] ${isMobileMenuOpen ? "opacity-0" : ""}`} />
+          <span className={`h-[2px] w-5 rounded transition-all duration-300 bg-[#16191f] ${isMobileMenuOpen ? "-translate-y-[7px] -rotate-45" : ""}`} />
         </button>
       </nav>
 
       {/* Mobile dropdown */}
       {isMobileMenuOpen && (
-        <div className="border-t border-white/10 bg-capasso-ink/95 backdrop-blur-md md:hidden">
+        <div className="border-t border-[#e2e7ed] bg-[#fff] md:hidden">
           <div className="mx-auto flex max-w-6xl flex-col gap-1 px-6 py-5">
             {menuItems.map((item) => {
               if (item.type === "dropdown") {
@@ -167,7 +167,7 @@ const Header = () => {
                           target="_blank"
                           rel="noopener noreferrer"
                           onClick={() => { trackEvent("product_click", { product: product.label, location: "header_mobile" }); setIsMobileMenuOpen(false); }}
-                          className="flex items-center gap-3 rounded-xl px-0 py-2 text-base font-semibold text-white/85 hover:text-capasso-primary transition-colors"
+                          className="flex items-center gap-3 rounded-xl px-0 py-2 text-base font-semibold text-[#2a313b] hover:text-[#13729f] transition-colors"
                         >
                           <img src={product.logo} alt="" className="h-8 w-8 shrink-0 rounded-md object-contain" />
                           {product.label}
@@ -183,7 +183,7 @@ const Header = () => {
                   key={item.label}
                   to={item.path}
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="rounded-xl px-4 py-3 text-base font-semibold text-white/85 hover:bg-white/5 hover:text-capasso-primary transition-colors"
+                  className="rounded-xl px-4 py-3 text-base font-semibold text-[#2a313b] hover:bg-[#f4f7fa] hover:text-[#13729f] transition-colors"
                 >
                   {item.label}
                 </Link>
@@ -192,7 +192,7 @@ const Header = () => {
                   key={item.label}
                   href={`/#${item.target}`}
                   onClick={(e) => handleInternalNavigation(e, item.target)}
-                  className="rounded-xl px-4 py-3 text-base font-semibold text-white/85 hover:bg-white/5 hover:text-capasso-primary transition-colors"
+                  className="rounded-xl px-4 py-3 text-base font-semibold text-[#2a313b] hover:bg-[#f4f7fa] hover:text-[#13729f] transition-colors"
                 >
                   {item.label}
                 </a>
@@ -201,7 +201,7 @@ const Header = () => {
             <div className="mt-3 flex flex-col gap-3">
               <button
                 onClick={() => { handleWhatsApp("header_mobile"); setIsMobileMenuOpen(false); }}
-                className="btn-primary inline-flex w-full items-center justify-center gap-2 py-3 text-base text-capasso-ink"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-[10px] bg-[#16191f] py-3 text-base font-semibold text-[#fff]"
               >
                 <WhatsAppIcon className="h-4 w-4" />
                 WhatsApp
