@@ -1,153 +1,165 @@
+import { ArrowRight, CalendarDays } from "lucide-react";
 import Header from "@/components/Header";
-import TechStackSection from "@/components/TechStackSection";
-import TeamSection from "@/components/TeamSection";
 import Footer from "@/components/Footer";
 import StickyCTA from "@/components/StickyCTA";
-import { trackEvent } from "@/lib/analytics";
+import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
+import Contador from "@/components/home/Contador";
+import NetworkTexture from "@/components/home/NetworkTexture";
+import { abrirAgenda, abrirWhatsApp } from "@/components/home/contacto";
 import { usePageSEO } from "@/hooks/usePageSEO";
 import { useReveal } from "@/hooks/useReveal";
-import { ArrowRight } from "lucide-react";
-import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 import { getYearsOfExperience, PROJECTS_DELIVERED } from "@/lib/experience";
 
-const defaultWhatsappMessage = "Hola CapassoTech, quiero asesoría";
-const yearsOfExperience = getYearsOfExperience();
+const demora = (s) => ({ animationDelay: `${s}s` });
 
+// Cinta con las tecnologías que usamos: mucho visual, nada de texto de más.
+const TECNOLOGIAS_1 = ["React", "Angular", "Node.js", ".NET", "Java", "Firebase", "PostgreSQL", "SQL Server"];
+const TECNOLOGIAS_2 = ["Docker", "MongoDB", "WhatsApp API", "Mercado Libre", "Mercado Pago", "Claude", "OpenAI", "n8n"];
+
+const Separador = () => (
+  <svg viewBox="0 0 24 24" className="mx-[0.35em] inline-block h-[0.4em] w-[0.4em] shrink-0 self-center text-capasso-primary" aria-hidden="true">
+    <path fill="currentColor" d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" />
+  </svg>
+);
+
+const Fila = ({ palabras, invertida = false, rellena = false }) => (
+  <div className="cx-marquee overflow-hidden" aria-hidden="true">
+    <div className={`cx-marquee-track ${invertida ? "cx-reverse" : ""}`}>
+      {[0, 1].map((copia) => (
+        <div key={copia} className="flex shrink-0 items-center">
+          {palabras.map((p) => (
+            <span key={`${copia}-${p}`} className="flex items-center">
+              <span
+                className={`cx-display whitespace-nowrap text-[clamp(40px,6.5vw,104px)] ${
+                  rellena ? "text-[#16191f]/[0.07] transition-colors duration-300 hover:text-[#13729f]" : "cx-outline"
+                }`}
+              >
+                {p}
+              </span>
+              <Separador />
+            </span>
+          ))}
+        </div>
+      ))}
+    </div>
+  </div>
+);
 
 const About = () => {
-  const heroRef  = useReveal();
-  const bioRef   = useReveal();
-  const ctaRef   = useReveal();
+  const datosRef = useReveal();
+  const cierreRef = useReveal();
 
   usePageSEO({
     title: "Nosotros - el equipo detrás de tu software",
-    description:
-      `Conocé a CapassoTech. Más de ${yearsOfExperience} años resolviendo problemas reales con tecnología, sin vueltas y sin tecnicismos.`,
+    description: `CapassoTech: ingenieros, programadores, diseñadores y project managers en toda Argentina, con base en Paraná. Más de ${getYearsOfExperience()} años haciendo software a medida.`,
     canonical: "https://capassotech.com/nosotros",
     image: "https://capassotech.com/og-image.jpg",
     ogType: "website",
   });
 
-  const handleWhatsApp = (from, message = defaultWhatsappMessage) => {
-    trackEvent("whatsapp_click", { location: from });
-    window.open(`https://wa.me/5493435332132?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
-  };
+  const datos = [
+    { valor: <Contador hasta={getYearsOfExperience()} sufijo="+" />, texto: "años" },
+    { valor: <Contador hasta={PROJECTS_DELIVERED} sufijo="+" />, texto: "proyectos entregados" },
+  ];
 
   return (
-    <div className="min-h-screen bg-white text-capasso-dark">
+    <div className="cx min-h-screen">
       <Header />
       <main>
-
-        {/* ── Hero ── */}
-        <section ref={heroRef} className="bg-white pt-28 pb-20 md:pt-36 md:pb-28">
-          <div className="mx-auto max-w-6xl px-6 text-center">
-            <div className="reveal">
-              <span className="section-label">Quiénes somos</span>
-              <h1 className="mt-4 text-[2.5rem] font-extrabold leading-tight tracking-tight text-capasso-dark md:text-[3.5rem]">
-                Un equipo, con ganas de{" "}
-                <span className="text-gradient">hacer las cosas bien</span>
+        {/* ── Encabezado con la foto de Elías ── */}
+        <section className="relative overflow-hidden border-b border-[#e2e7ed] bg-[linear-gradient(180deg,#f4f7fa_0%,#ffffff_100%)]">
+          <NetworkTexture
+            variant="network"
+            seed={5}
+            className="left-0 top-0 h-full w-[min(60%,900px)] opacity-60"
+            style={{
+              maskImage: "radial-gradient(70% 70% at 30% 45%, #000 15%, transparent 75%)",
+              WebkitMaskImage: "radial-gradient(70% 70% at 30% 45%, #000 15%, transparent 75%)",
+            }}
+          />
+          <div className="cx-content relative grid items-center gap-14 pb-20 pt-36 md:pb-28 md:pt-44 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
+            <div>
+              <span className="cx-pill cx-rise" style={demora(0.05)}>
+                <span className="cx-live" aria-hidden="true" />
+                Nosotros
+              </span>
+              <h1 className="cx-display cx-title-lg mt-7">
+                <span className="cx-rise block" style={demora(0.15)}>Personas reales,</span>
+                <span className="cx-rise cx-gradient-text block pb-[0.08em]" style={demora(0.3)}>resultados concretos.</span>
               </h1>
-              <p className="mt-5 mx-auto max-w-2xl text-lg text-capasso-dark-grey">
-                Somos personas distribuidas por Argentina, con base en Paraná.
-                Arrancamos como una idea y hoy tenemos estructura, proceso y experiencia.
-                No tenemos la burocracia de las grandes empresas ni la incertidumbre de contratar
-                a una sola persona. El punto medio que la mayoría de las empresas necesita.
+              <p className="cx-rise mt-6 max-w-xl text-lg text-capasso-muted md:text-xl" style={demora(0.45)}>
+                Ingenieros, programadores, diseñadores y project managers en toda Argentina, con base en Paraná.
               </p>
             </div>
+
+            <figure className="cx-rise relative" style={demora(0.35)}>
+              <div className="absolute -right-3 -top-3 h-full w-full rounded-[28px] border-2 border-[#49b5e7]" aria-hidden="true" />
+              <img
+                src="/images/about/eliascapasso.png"
+                alt="Elías Capasso, fundador de CapassoTech"
+                className="relative aspect-[4/3] w-full rounded-[28px] object-cover shadow-[0_24px_60px_-28px_rgba(16,24,40,0.45)]"
+                width="1131"
+                height="850"
+              />
+              <figcaption className="absolute -bottom-6 left-6 rounded-2xl border border-[#e2e7ed] bg-[#fff] px-5 py-3 shadow-[0_10px_30px_-14px_rgba(16,24,40,0.3)]">
+                <span className="block font-bold text-[#16191f]">Elías Capasso</span>
+                <span className="block text-sm text-capasso-muted">Fundador · Ing. en Sistemas</span>
+              </figcaption>
+            </figure>
           </div>
         </section>
 
-        {/* ── Elías ── */}
-        <section ref={bioRef} className="bg-capasso-light-blue section-default">
-          <div className="mx-auto max-w-6xl px-6">
-            <div className="grid gap-12 lg:grid-cols-2 lg:gap-20 items-center">
-
-              <div className="reveal">
-                <span className="section-label">La persona detrás</span>
-                <h2 className="mt-3 text-[2rem] font-extrabold leading-tight text-capasso-dark md:text-[2.5rem]">
-                  Hola, soy Elías
-                </h2>
-                <p className="mt-4 text-lg text-capasso-dark-grey">
-                  Ingeniero en Sistemas con más de {yearsOfExperience} años trabajando en
-                  proyectos de software, desde startups hasta empresas medianas y grandes.
-                  Pasé por muchos roles tales como programador, líder técnico,
-                  responsable de producto, y toda esa experiencia me ayuda a entender el problema
-                  completo, no solo la parte técnica.
-                </p>
-                <p className="mt-4 text-capasso-dark-grey">
-                  Arranqué CapassoTech porque vi que muchas empresas necesitaban
-                  tecnología pero no querían lidiar con la burocracia de una
-                  consultora grande. Nosotros entendemos lo que
-                  necesitás, lo implementamos de la mejor manera y te contamos todo en el camino.
-                </p>
-                <div className="mt-8 flex flex-wrap gap-3">
-                  <button onClick={() => handleWhatsApp("about_bio", "Hola Elías, quiero charlar sobre mi proyecto")} className="btn-primary text-base">
-                    Charlar con Elías
-                    <ArrowRight className="h-4 w-4" />
-                  </button>
-                </div>
+        {/* ── Números ── */}
+        <section ref={datosRef} className="py-20 md:py-28">
+          <dl className="cx-content grid grid-cols-2 gap-8">
+            {datos.map((d, i) => (
+              <div key={d.texto} className={`reveal reveal-delay-${i + 1} flex flex-col-reverse border-l-2 border-[#49b5e7] pl-6`}>
+                <dt className="mt-3 text-base text-capasso-muted md:text-lg">{d.texto}</dt>
+                <dd className="cx-display text-[clamp(64px,9vw,150px)] leading-none">{d.valor}</dd>
               </div>
-
-              <div className="reveal reveal-delay-1 flex flex-col gap-5">
-                <div className="overflow-hidden rounded-3xl shadow-card">
-                  <img
-                    src="/images/about/eliascapasso.png"
-                    alt="Elías Capasso, fundador de CapassoTech"
-                    className="w-full object-cover"
-                    loading="lazy"
-                    style={{ maxHeight: "380px" }}
-                  />
-                </div>
-                <div className="grid grid-cols-2 gap-4">
-                  <div className="content-card text-center">
-                    <p className="text-3xl font-extrabold text-capasso-primary">{yearsOfExperience}+</p>
-                    <p className="mt-1 text-sm text-capasso-dark-grey">Años de experiencia</p>
-                  </div>
-                  <div className="content-card text-center">
-                    <p className="text-3xl font-extrabold text-capasso-primary">{PROJECTS_DELIVERED}+</p>
-                    <p className="mt-1 text-sm text-capasso-dark-grey">Proyectos entregados</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+            ))}
+          </dl>
         </section>
 
+        {/* ── Con qué trabajamos ── */}
+        <section className="relative border-y border-[#e2e7ed] py-14 md:py-20" aria-label="Tecnologías que usamos">
+          <p className="cx-label mb-8 text-center">Con qué trabajamos</p>
+          <div
+            className="flex flex-col gap-2"
+            style={{
+              maskImage: "linear-gradient(to right, transparent, #000 8%, #000 92%, transparent)",
+              WebkitMaskImage: "linear-gradient(to right, transparent, #000 8%, #000 92%, transparent)",
+            }}
+          >
+            <Fila palabras={TECNOLOGIAS_1} />
+            <Fila palabras={TECNOLOGIAS_2} invertida rellena />
+          </div>
+          <p className="sr-only">Tecnologías: {[...TECNOLOGIAS_1, ...TECNOLOGIAS_2].join(", ")}.</p>
+        </section>
 
-        {/* ── Equipo ── */}
-        <TeamSection />
-
-        {/* ── Tech Stack ── */}
-        <TechStackSection />
-
-        {/* ── CTA final ── */}
-        <section ref={ctaRef} className="border-t border-[#e2e7ed] bg-[#f4f7fa] section-large">
-          <div className="mx-auto max-w-6xl px-6 text-center">
-            <div className="reveal">
-              <span className="mb-4 inline-block text-sm font-bold uppercase tracking-widest text-capasso-primary">
-                Siguiente paso
-              </span>
-              <h2 className="text-[2.5rem] font-extrabold leading-tight text-capasso-dark md:text-[3rem]">
-                ¿Querés que trabajemos juntos?
-              </h2>
-            </div>
-            <p className="reveal reveal-delay-1 mt-5 mx-auto max-w-xl text-lg text-capasso-dark-grey">
-              Contanos tu problema y te decimos cómo lo
-              encaramos, con quién y en qué tiempo.
-            </p>
-            <div className="reveal reveal-delay-2 mt-10 flex flex-wrap justify-center gap-4">
-              <button onClick={() => handleWhatsApp("about_cta", "Hola CapassoTech, quiero agendar una llamada para hablar de mi proyecto")} className="btn-primary text-base">
-                Agendar reunión gratis
-                <ArrowRight className="h-4 w-4" />
+        {/* ── Cierre ── */}
+        <section ref={cierreRef} className="relative overflow-hidden bg-[#f4f7fa] py-24 md:py-36">
+          <div className="cx-content relative text-center">
+            <h2 className="cx-display cx-title-lg reveal mx-auto max-w-[14ch]">
+              ¿Trabajamos <span className="cx-gradient-text">juntos?</span>
+            </h2>
+            <div className="reveal reveal-delay-1 mt-10 flex flex-wrap justify-center gap-4">
+              <button
+                type="button"
+                onClick={() => abrirWhatsApp("about_cta", "Hola CapassoTech, quiero hablar sobre mi proyecto")}
+                className="cx-btn cx-btn-primary"
+              >
+                <WhatsAppIcon className="h-5 w-5" />
+                Hablemos por WhatsApp
               </button>
-              <button onClick={() => handleWhatsApp("about_cta")} className="inline-flex items-center gap-2 rounded-[10px] border border-[#c9d1db] bg-white px-6 py-3 text-base font-semibold text-capasso-dark transition-colors hover:border-capasso-dark">
-                <WhatsAppIcon className="h-4 w-4" />
-                WhatsApp
+              <button type="button" onClick={() => abrirAgenda("about_cta")} className="cx-btn cx-btn-ghost">
+                <CalendarDays className="h-5 w-5" />
+                Agendar 15 min
+                <ArrowRight className="cx-arrow h-5 w-5" />
               </button>
             </div>
           </div>
         </section>
-
       </main>
       <Footer />
       <StickyCTA />
