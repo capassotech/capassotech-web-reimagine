@@ -488,9 +488,9 @@
 .cx ::selection { background: var(--cx-cyan); color: var(--cx-ink); }
 
 .cx-display {
-  font-family: 'Montserrat', 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Saira', 'Montserrat', 'Plus Jakarta Sans', sans-serif;
   font-weight: 800;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.01em;
   line-height: 1.02;
   color: #fff;
 }
@@ -840,6 +840,9 @@
 .cx .cx-form input:-webkit-autofill,
 .cx .cx-form textarea:-webkit-autofill { -webkit-box-shadow: 0 0 0 1000px #fff inset; box-shadow: 0 0 0 1000px #fff inset; -webkit-text-fill-color: var(--cx-text); }
 
+/* Títulos: letra más cuadrada (Saira) en todo el sitio */
+h1, h2 { font-family: 'Saira', 'Montserrat', 'Plus Jakarta Sans', sans-serif; letter-spacing: -0.01em; }
+
 /* Titular del inicio: "Software a medida" siempre en una línea,
    con una cinta métrica que sale del estuche y mide "a medida". */
 .cx-titular { font-size: clamp(28px, 8vw, 104px); }
@@ -908,7 +911,7 @@
    Pisa las clases pensadas para fondo oscuro.
 ══════════════════════════════════ */
 .claro { background: #fff; color: #16191f; }
-.claro h1, .claro h2 { font-family: 'Montserrat', 'Plus Jakarta Sans', sans-serif; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; }
+.claro h1, .claro h2 { font-family: 'Saira', 'Montserrat', 'Plus Jakarta Sans', sans-serif; font-weight: 800; letter-spacing: -0.01em; line-height: 1.05; }
 @media (min-width: 768px) {
   .claro h1.md\:text-5xl { font-size: 4rem; }
   .claro h2.md\:text-4xl { font-size: 2.75rem; }

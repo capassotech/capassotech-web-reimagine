@@ -22,7 +22,7 @@ const ClientsSection = () => {
         <div>
           <div>
             <h2 className="cx-display cx-title-lg reveal">
-              <span className="cx-gradient-text">Clientes.</span>
+              <span className="cx-gradient-text">Clientes</span>
             </h2>
           </div>
         </div>

@@ -13,7 +13,7 @@ const StepsSection = () => {
     <section id="proceso" ref={sectionRef} className="relative overflow-hidden border-y border-[#e2e7ed] bg-[#f4f7fa] py-28 md:py-40">
       <div className="cx-content">
         <h2 className="cx-display cx-title-lg reveal">
-          Cómo <span className="cx-gradient-text">trabajamos.</span>
+          Cómo <span className="cx-gradient-text">trabajamos</span>
         </h2>
 
         <ol className="reveal mt-20 grid gap-14 md:grid-cols-3 md:gap-8">

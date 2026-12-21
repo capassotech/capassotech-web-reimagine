@@ -143,7 +143,7 @@ const Portfolio = () => {
 
           <div className="cx-content relative">
             <h1 className="cx-display cx-title-xl cx-rise" style={demora(0.2)}>
-              Nuestro <span className="cx-gradient-text">trabajo.</span>
+              Nuestro <span className="cx-gradient-text">trabajo</span>
             </h1>
             <dl className="cx-rise mt-14 flex flex-wrap gap-x-14 gap-y-8" style={demora(0.4)}>
               {[
@@ -164,7 +164,7 @@ const Portfolio = () => {
         <section ref={destacadosRef} className="relative py-20 md:py-28">
           <div className="cx-content">
             <h2 className="cx-display cx-title-lg reveal">
-              Productos <span className="cx-gradient-text">propios.</span>
+              Productos <span className="cx-gradient-text">propios</span>
             </h2>
 
             <div className="mt-14 grid gap-5 lg:grid-cols-3">
@@ -230,7 +230,7 @@ const Portfolio = () => {
             <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
               <div>
                 <h2 className="cx-display cx-title-lg">
-                  Todos los <span className="cx-gradient-text">proyectos.</span>
+                  Todos los <span className="cx-gradient-text">proyectos</span>
                 </h2>
               </div>
               <p className="text-lg text-capasso-muted">

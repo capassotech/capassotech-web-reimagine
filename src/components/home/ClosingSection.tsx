@@ -23,7 +23,7 @@ const ClosingSection = () => {
 
       <div className="cx-content relative">
         <h2 className="cx-display cx-title-xl reveal max-w-[13ch]">
-          Contanos <span className="cx-gradient-text">qué necesitás.</span>
+          Contanos <span className="cx-gradient-text">qué necesitás</span>
         </h2>
 
         <div className="mt-14 grid gap-14 lg:grid-cols-2 lg:gap-20">

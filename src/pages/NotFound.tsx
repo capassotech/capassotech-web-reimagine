@@ -31,7 +31,7 @@ const NotFound = () => {
             404
           </p>
           <h1 className="cx-display cx-title-md mt-6 max-w-[16ch]">
-            Esta página <span className="cx-gradient-text">no existe.</span>
+            Esta página <span className="cx-gradient-text">no existe</span>
           </h1>
           <p className="mt-6 text-lg text-capasso-muted">Puede que se haya movido o que el link esté mal escrito.</p>
           <Link to="/" className="cx-btn cx-btn-primary mt-10">

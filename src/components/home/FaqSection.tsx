@@ -10,7 +10,7 @@ const FaqSection = () => {
       <div className="cx-content grid gap-14 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <h2 className="cx-display cx-title-md reveal max-w-[12ch]">
-            Preguntas <span className="cx-gradient-text">frecuentes.</span>
+            Preguntas <span className="cx-gradient-text">frecuentes</span>
           </h2>
         </div>
 

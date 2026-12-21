@@ -138,7 +138,7 @@ const Services = () => {
         <section className="bg-capasso-secondary/20 pt-32 pb-16">
           <div className="container mx-auto px-4 text-center md:text-left">
             <div className="mx-auto max-w-4xl">
-              <h1 className="text-4xl font-bold text-white md:text-5xl">Servicios.</h1>
+              <h1 className="text-4xl font-bold text-white md:text-5xl">Servicios</h1>
               <p className="mt-6 text-lg text-capasso-light/80">
                 Nos sumamos en la etapa que estés: desde discovery y MVP hasta scaling y soporte 24/7. Podés contratarnos por proyecto o como extensión de tu equipo.
               </p>

@@ -44,7 +44,7 @@ const ServicesSection = () => {
         {/* Header */}
         <div className="mb-14 text-center reveal">
           <h2 className="text-[2.5rem] font-extrabold leading-tight tracking-tight text-capasso-dark md:text-[3rem]">
-            En qué te podemos <span className="text-gradient">ayudar.</span>
+            En qué te podemos <span className="text-gradient">ayudar</span>
           </h2>
         </div>
 

@@ -77,7 +77,7 @@ export default {
 			fontFamily: {
 				sans: ['Plus Jakarta Sans', 'Mulish', 'sans-serif'],
 				mono: ['Source Code Pro', 'monospace'],
-				display: ['Montserrat', 'Plus Jakarta Sans', 'sans-serif'],
+				display: ['Saira', 'Montserrat', 'Plus Jakarta Sans', 'sans-serif'],
 			},
 			fontSize: {
 				'display': ['3.875rem', { lineHeight: '1.3', fontWeight: '700' }],

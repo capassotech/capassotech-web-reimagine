@@ -20,7 +20,7 @@ const WhatWeDo = () => {
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
           <div>
             <h2 className="cx-display cx-title-lg reveal">
-              Qué <span className="cx-gradient-text">hacemos.</span>
+              Qué <span className="cx-gradient-text">hacemos</span>
             </h2>
           </div>
           <Link

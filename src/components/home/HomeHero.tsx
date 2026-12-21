@@ -55,7 +55,7 @@ const HomeHero = () => {
               </span>
             </span>
           </span>
-          <span className="cx-rise block pb-[0.08em]" style={demora(1.2)}>para tu empresa.</span>
+          <span className="cx-rise block pb-[0.08em]" style={demora(1.2)}>para tu empresa</span>
         </h1>
 
         <p className="cx-rise mt-8 max-w-2xl text-lg leading-snug text-capasso-muted md:text-2xl" style={demora(1.4)}>

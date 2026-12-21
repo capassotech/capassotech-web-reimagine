@@ -38,7 +38,7 @@ const Contact = () => {
               {/* Left */}
               <div className="flex flex-col justify-center reveal">
                 <h1 className="text-[2.5rem] font-extrabold leading-tight text-capasso-dark md:text-[3.5rem]">
-                  <span className="text-gradient">Hablemos.</span>
+                  <span className="text-gradient">Hablemos</span>
                 </h1>
                 <p className="mt-4 text-lg text-capasso-dark-grey">
                   Agendamos una reunión para entender qué necesitás.

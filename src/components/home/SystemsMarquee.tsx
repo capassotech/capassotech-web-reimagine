@@ -35,7 +35,7 @@ const Fila = ({ palabras, invertida = false, rellena = false }: { palabras: stri
 
 const SystemsMarquee = () => (
   <section className="relative border-y border-[#e2e7ed] py-14 md:py-20" aria-label="Sistemas que desarrollamos">
-    <h2 className="cx-display cx-title-md cx-content mb-10">Lo que <span className="cx-gradient-text">construimos.</span></h2>
+    <h2 className="cx-display cx-title-md cx-content mb-10">Lo que <span className="cx-gradient-text">construimos</span></h2>
     <div
       className="flex flex-col gap-2"
       style={{
