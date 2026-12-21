@@ -80,7 +80,7 @@ const About = () => {
           <div className="cx-content relative grid items-center gap-14 pb-20 pt-36 md:pb-28 md:pt-44 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
             <div>
               <h1 className="cx-display text-[clamp(52px,6.4vw,104px)]">
-                <span className="cx-rise cx-gradient-text block pb-[0.08em]" style={demora(0.15)}>Nosotros</span>
+                <span className="cx-rise cx-gradient-text block pb-[0.08em]" style={demora(0.15)}>La empresa</span>
               </h1>
               <p className="cx-rise mt-6 max-w-xl text-lg text-capasso-muted md:text-xl" style={demora(0.45)}>
                 Ingenieros, programadores, diseñadores y project managers en toda Argentina, con base en Paraná.

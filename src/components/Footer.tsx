@@ -107,7 +107,7 @@ const Footer = () => {
           <div>
             <h4 className="mb-4 text-xs font-extrabold uppercase tracking-widest text-[#7b8593]">Compañía</h4>
             <ul className="space-y-3">
-              <li><Link to="/nosotros" className={navLink}>Nosotros</Link></li>
+              <li><Link to="/nosotros" className={navLink}>La empresa</Link></li>
               <li><a href="/#casos-exito" onClick={(e) => handleInternalNavigation(e, "casos-exito")} className={navLink}>Casos de éxito</a></li>
               <li><a href="/#proceso" onClick={(e) => handleInternalNavigation(e, "proceso")} className={navLink}>Cómo trabajamos</a></li>
               <li><Link to="/blog" className={navLink}>Blog</Link></li>
