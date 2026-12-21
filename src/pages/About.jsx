@@ -1,7 +1,6 @@
 import Header from "@/components/Header";
 import TechStackSection from "@/components/TechStackSection";
 import TeamSection from "@/components/TeamSection";
-import HowWeWorkSection from "@/components/HowWeWorkSection";
 import Footer from "@/components/Footer";
 import StickyCTA from "@/components/StickyCTA";
 import { trackEvent } from "@/lib/analytics";
@@ -118,24 +117,21 @@ const About = () => {
         {/* ── Equipo ── */}
         <TeamSection />
 
-        {/* ── Cómo trabajamos ── */}
-        <HowWeWorkSection />
-
         {/* ── Tech Stack ── */}
         <TechStackSection />
 
         {/* ── CTA final ── */}
-        <section ref={ctaRef} className="bg-capasso-dark section-large">
+        <section ref={ctaRef} className="border-t border-[#e2e7ed] bg-[#f4f7fa] section-large">
           <div className="mx-auto max-w-6xl px-6 text-center">
             <div className="reveal">
               <span className="mb-4 inline-block text-sm font-bold uppercase tracking-widest text-capasso-primary">
                 Siguiente paso
               </span>
-              <h2 className="text-[2.5rem] font-extrabold leading-tight text-white md:text-[3rem]">
+              <h2 className="text-[2.5rem] font-extrabold leading-tight text-capasso-dark md:text-[3rem]">
                 ¿Querés que trabajemos juntos?
               </h2>
             </div>
-            <p className="reveal reveal-delay-1 mt-5 mx-auto max-w-xl text-lg text-white/60">
+            <p className="reveal reveal-delay-1 mt-5 mx-auto max-w-xl text-lg text-capasso-dark-grey">
               Contanos tu problema y te decimos cómo lo
               encaramos, con quién y en qué tiempo.
             </p>
@@ -144,7 +140,7 @@ const About = () => {
                 Agendar reunión gratis
                 <ArrowRight className="h-4 w-4" />
               </button>
-              <button onClick={() => handleWhatsApp("about_cta")} className="btn-white inline-flex items-center gap-2 text-base">
+              <button onClick={() => handleWhatsApp("about_cta")} className="inline-flex items-center gap-2 rounded-[10px] border border-[#c9d1db] bg-white px-6 py-3 text-base font-semibold text-capasso-dark transition-colors hover:border-capasso-dark">
                 <WhatsAppIcon className="h-4 w-4" />
                 WhatsApp
               </button>
