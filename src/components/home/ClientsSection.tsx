@@ -21,9 +21,8 @@ const ClientsSection = () => {
       <div className="cx-content">
         <div>
           <div>
-            <p className="cx-label reveal">Clientes</p>
-            <h2 className="cx-display cx-title-lg reveal reveal-delay-1 mt-5">
-              Ya confían <span className="cx-gradient-text">en nosotros.</span>
+            <h2 className="cx-display cx-title-lg reveal">
+              <span className="cx-gradient-text">Clientes.</span>
             </h2>
           </div>
         </div>

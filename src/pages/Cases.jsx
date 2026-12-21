@@ -91,8 +91,7 @@ const Cases = () => {
         <section className="bg-capasso-secondary/20 pt-32 pb-16">
           <div className="container mx-auto px-4 text-center md:text-left">
             <div className="mx-auto max-w-4xl">
-              <p className="text-sm uppercase tracking-wide text-capasso-primary/70">Casos de éxito</p>
-              <h1 className="mt-3 text-4xl font-bold text-white md:text-5xl">Resultados que mueven el negocio</h1>
+              <h1 className="text-4xl font-bold text-white md:text-5xl">Casos de éxito.</h1>
               <p className="mt-4 text-lg text-capasso-light/80">
                 Historias reales de compañías que eligieron CapassoTech para acelerar sus productos, automatizar procesos y mejorar métricas clave.
               </p>

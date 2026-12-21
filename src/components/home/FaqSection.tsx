@@ -9,9 +9,8 @@ const FaqSection = () => {
     <section id="preguntas" ref={sectionRef} className="relative py-28 md:py-40">
       <div className="cx-content grid gap-14 lg:grid-cols-12">
         <div className="lg:col-span-5">
-          <p className="cx-label reveal">Preguntas frecuentes</p>
-          <h2 className="cx-display cx-title-md reveal reveal-delay-1 mt-5 max-w-[12ch]">
-            Lo que todos <span className="cx-gradient-text">nos preguntan.</span>
+          <h2 className="cx-display cx-title-md reveal max-w-[12ch]">
+            Preguntas <span className="cx-gradient-text">frecuentes.</span>
           </h2>
         </div>
 

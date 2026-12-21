@@ -43,10 +43,8 @@ const ServicesSection = () => {
 
         {/* Header */}
         <div className="mb-14 text-center reveal">
-          <span className="section-label">En qué te podemos ayudar</span>
           <h2 className="text-[2.5rem] font-extrabold leading-tight tracking-tight text-capasso-dark md:text-[3rem]">
-            Cuales son{" "}
-            <span className="text-gradient">nuestros servicios</span>
+            En qué te podemos <span className="text-gradient">ayudar.</span>
           </h2>
         </div>
 

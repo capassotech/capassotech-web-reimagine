@@ -19,9 +19,8 @@ const WhatWeDo = () => {
       <div className="cx-content">
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
           <div>
-            <p className="cx-label reveal">Qué hacemos</p>
-            <h2 className="cx-display cx-title-lg reveal reveal-delay-1 mt-5">
-              Si lo necesitás, <span className="cx-gradient-text">lo hacemos.</span>
+            <h2 className="cx-display cx-title-lg reveal">
+              Qué <span className="cx-gradient-text">hacemos.</span>
             </h2>
           </div>
           <Link

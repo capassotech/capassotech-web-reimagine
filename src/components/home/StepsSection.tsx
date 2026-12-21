@@ -12,9 +12,8 @@ const StepsSection = () => {
   return (
     <section id="proceso" ref={sectionRef} className="relative overflow-hidden border-y border-[#e2e7ed] bg-[#f4f7fa] py-28 md:py-40">
       <div className="cx-content">
-        <p className="cx-label reveal">Cómo trabajamos</p>
-        <h2 className="cx-display cx-title-lg reveal reveal-delay-1 mt-5">
-          Así de <span className="cx-gradient-text">simple.</span>
+        <h2 className="cx-display cx-title-lg reveal">
+          Cómo <span className="cx-gradient-text">trabajamos.</span>
         </h2>
 
         <ol className="reveal mt-20 grid gap-14 md:grid-cols-3 md:gap-8">

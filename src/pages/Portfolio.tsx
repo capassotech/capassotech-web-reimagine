@@ -142,12 +142,8 @@ const Portfolio = () => {
           <div className="cx-axis" aria-hidden="true" />
 
           <div className="cx-content relative">
-            <span className="cx-pill cx-rise" style={demora(0.1)}>
-              <span className="cx-live" aria-hidden="true" />
-              Nuestro trabajo
-            </span>
-            <h1 className="cx-display cx-title-xl cx-rise mt-8" style={demora(0.2)}>
-              Lo que ya <span className="cx-gradient-text block pb-[0.08em]">construimos.</span>
+            <h1 className="cx-display cx-title-xl cx-rise" style={demora(0.2)}>
+              Nuestro <span className="cx-gradient-text">trabajo.</span>
             </h1>
             <dl className="cx-rise mt-14 flex flex-wrap gap-x-14 gap-y-8" style={demora(0.4)}>
               {[
@@ -167,9 +163,8 @@ const Portfolio = () => {
         {/* ── Productos propios ── */}
         <section ref={destacadosRef} className="relative py-20 md:py-28">
           <div className="cx-content">
-            <p className="cx-label reveal">Productos propios</p>
-            <h2 className="cx-display cx-title-md reveal reveal-delay-1 mt-5 max-w-[18ch]">
-              Problemas que vimos tantas veces que <span className="cx-gradient-text">los hicimos producto.</span>
+            <h2 className="cx-display cx-title-lg reveal">
+              Productos <span className="cx-gradient-text">propios.</span>
             </h2>
 
             <div className="mt-14 grid gap-5 lg:grid-cols-3">
@@ -234,9 +229,8 @@ const Portfolio = () => {
           <div className="cx-content">
             <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
               <div>
-                <p className="cx-label">Todos</p>
-                <h2 className="cx-display cx-title-md mt-5">
-                  Para clientes de <span className="cx-gradient-text">todos los rubros.</span>
+                <h2 className="cx-display cx-title-lg">
+                  Todos los <span className="cx-gradient-text">proyectos.</span>
                 </h2>
               </div>
               <p className="text-lg text-capasso-muted">

@@ -95,10 +95,8 @@ const Blog = () => {
             <div className="grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:items-center">
 
               <div className="reveal">
-                <span className="section-label">Blog</span>
-                <h1 className="mt-3 text-[2.5rem] font-extrabold leading-tight tracking-tight text-capasso-dark md:text-[3rem]">
-                  Casos reales y aprendizajes{" "}
-                  <span className="text-gradient">sin filtro</span>
+                <h1 className="text-[2.5rem] font-extrabold leading-tight tracking-tight text-capasso-dark md:text-[3.5rem]">
+                  <span className="text-gradient">Blog.</span>
                 </h1>
                 <p className="mt-4 text-lg text-capasso-dark-grey">
                   Lo que aprendemos en cada proyecto, contado de forma simple.

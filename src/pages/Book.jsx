@@ -18,8 +18,7 @@ const Book = () => {
       <main className="pt-32 pb-20">
         <div className="container mx-auto px-4 text-center">
           <div className="mx-auto max-w-3xl">
-            <p className="text-sm uppercase tracking-wide text-capasso-primary/70">Agenda</p>
-            <h1 className="mt-3 text-4xl font-bold text-white md:text-5xl">Reservá 15 minutos con nuestro equipo</h1>
+            <h1 className="text-4xl font-bold text-white md:text-5xl">Agenda.</h1>
             <p className="mt-4 text-lg text-capasso-light/80">
               Elegí el horario que prefieras para conversar sobre tu proyecto y definir próximos pasos.
             </p>
