@@ -1,17 +1,57 @@
 import { useReveal } from "@/hooks/useReveal";
 
+// Avatares con iniciales en los colores del logo: negro para el equipo técnico, celeste para el administrativo.
+const COLORES = {
+  tech: { fondo: "#16191f", letra: "#49b5e7", marca: "rgba(73,181,231,0.35)" },
+  admin: { fondo: "#49b5e7", letra: "#ffffff", marca: "rgba(22,25,31,0.25)" },
+};
+
+const iniciales = (nombre) =>
+  nombre
+    .split(" ")
+    .map((p) => p[0])
+    .slice(0, 2)
+    .join("")
+    .toUpperCase();
+
+const Avatar = ({ nombre, grupo }) => {
+  const c = COLORES[grupo];
+  return (
+    <svg viewBox="0 0 100 100" className="h-full w-full" role="img" aria-label={nombre}>
+      <rect width="100" height="100" fill={c.fondo} />
+      {/* Marcas de cinta métrica en el borde de abajo, como en el titular del inicio */}
+      {Array.from({ length: 11 }, (_, i) => (
+        <rect key={i} x={5 + i * 9} y={i % 5 === 0 ? 84 : 89} width="1.6" height={i % 5 === 0 ? 16 : 11} fill={c.marca} />
+      ))}
+      <text
+        x="50"
+        y="50"
+        dy="0.35em"
+        textAnchor="middle"
+        fill={c.letra}
+        fontFamily="Montserrat, 'Plus Jakarta Sans', sans-serif"
+        fontWeight="800"
+        fontSize="36"
+        letterSpacing="-1"
+      >
+        {iniciales(nombre)}
+      </text>
+    </svg>
+  );
+};
+
 const TEAM = [
-  { name: "Elías Capasso",    photo: "/images/avatars/Elias.jpeg",         group: "tech"  },
-  { name: "Federico Herrera", photo: "/images/avatars/Fede.png",           group: "tech"  },
-  { name: "Florencia Foos",   photo: "/images/avatars/Flor.jpeg",          group: "tech"  },
-  { name: "Franco Brizuela",  photo: "/images/avatars/Franco.png",         group: "tech"  },
-  { name: "Gonzalo Ríos",     photo: "/images/avatars/Gonza.png",          group: "tech"  },
-  { name: "Manuel Herrera",   photo: "/images/avatars/manuel.png",         group: "tech"  },
-  { name: "Agustín Núñez",    photo: "/images/avatars/Agustin.png",        group: "tech"  },
-  { name: "Abril Pizzini",    photo: "/images/avatars/Abril.png",          group: "admin" },
-  { name: "Agostina Torres",  photo: "/images/avatars/Agostina.png",       group: "admin" },
-  { name: "Karen Celes",      photo: "/images/avatars/Karen.png",          group: "admin" },
-  { name: "Mariel Boher",     photo: "/images/avatars/Maru.png",           group: "admin" },
+  { name: "Elías Capasso", group: "tech"  },
+  { name: "Federico Herrera", group: "tech"  },
+  { name: "Florencia Foos", group: "tech"  },
+  { name: "Franco Brizuela", group: "tech"  },
+  { name: "Gonzalo Ríos", group: "tech"  },
+  { name: "Manuel Herrera", group: "tech"  },
+  { name: "Agustín Núñez", group: "tech"  },
+  { name: "Abril Pizzini", group: "admin" },
+  { name: "Agostina Torres", group: "admin" },
+  { name: "Karen Celes", group: "admin" },
+  { name: "Mariel Boher", group: "admin" },
 ];
 
 const TeamSection = () => {
@@ -45,7 +85,7 @@ const TeamSection = () => {
             </div>
           </div>
 
-          {/* RIGHT — photo grid */}
+          {/* RIGHT — avatares */}
           <div className="reveal reveal-delay-1">
             <div className="grid grid-cols-4 gap-4">
               {TEAM.map((member, i) => (
@@ -57,16 +97,7 @@ const TeamSection = () => {
                   }}
                 >
                   <div className="relative w-full aspect-square rounded-2xl overflow-hidden shadow-soft border-2 border-white transition-all duration-300 group-hover:scale-105 group-hover:shadow-card">
-                    <img
-                      src={member.photo}
-                      alt={member.name}
-                      className="w-full h-full object-cover object-top"
-                      loading="lazy"
-                    />
-                    {/* Subtle group indicator */}
-                    <div className="absolute bottom-1.5 right-1.5 w-2.5 h-2.5 rounded-full border-2 border-white"
-                      style={{ background: member.group === "tech" ? "#216AD9" : "#49b5e7" }}
-                    />
+                    <Avatar nombre={member.name} grupo={member.group} />
                   </div>
                   <span className="text-[11px] font-medium text-capasso-dark text-center leading-tight">
                     {member.name.split(" ")[0]}
@@ -78,7 +109,7 @@ const TeamSection = () => {
             {/* Leyenda */}
             <div className="mt-6 flex items-center gap-5 justify-center text-xs text-capasso-dark-grey">
               <span className="flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-capasso-primary" /> Equipo técnico
+                <span className="w-2.5 h-2.5 rounded-full bg-[#16191f]" /> Equipo técnico
               </span>
               <span className="flex items-center gap-1.5">
                 <span className="w-2.5 h-2.5 rounded-full bg-[#49b5e7]" /> Equipo administrativo
