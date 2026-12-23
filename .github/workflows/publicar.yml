@@ -1,7 +1,7 @@
-# Publicación MANUAL del sitio en Firebase Hosting (proyecto capassotech).
+# Publicación del sitio en Firebase Hosting (proyecto capassotech).
 # Hace lo mismo que `npm run build && firebase deploy --only hosting`, pero desde GitHub:
-# solo corre cuando alguien lo dispara (Actions → "Publicar" → Run workflow). Un push a main
-# no publica nada.
+# corre solo con cada push a main, y también a mano (Actions → "Publicar" → Run workflow).
+# Si el build falla, no se publica nada.
 #
 # Secret del repo (Settings → Secrets and variables → Actions → New repository secret):
 #   FIREBASE_SERVICE_ACCOUNT_HOSTING  JSON completo de una cuenta de servicio del proyecto
@@ -9,6 +9,8 @@
 name: Publicar
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 concurrency:
