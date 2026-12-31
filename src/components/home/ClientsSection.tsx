@@ -70,13 +70,21 @@ const ClientsSection = () => {
         </div>
       </div>
 
-      <div className="cx-content mt-12">
+      <div className="cx-content mt-12 flex flex-wrap gap-x-10 gap-y-4">
         <Link
           to="/portafolio"
           onClick={() => trackEvent("portfolio_click", { location: "home_clients" })}
           className="group inline-flex items-center gap-2 text-lg font-semibold text-[#13729f] transition-colors hover:text-[#16191f]"
         >
           Ver proyectos
+          <ArrowUpRight className="h-5 w-5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+        </Link>
+        <Link
+          to="/casos"
+          onClick={() => trackEvent("case_click", { location: "home_clients" })}
+          className="group inline-flex items-center gap-2 text-lg font-semibold text-[#13729f] transition-colors hover:text-[#16191f]"
+        >
+          Ver casos
           <ArrowUpRight className="h-5 w-5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
         </Link>
       </div>

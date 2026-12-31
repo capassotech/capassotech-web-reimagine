@@ -4,10 +4,17 @@ import { getYearsOfExperience, PROJECTS_DELIVERED } from "@/lib/experience";
 import Contador from "./Contador";
 import NetworkTexture from "./NetworkTexture";
 import ParticleField from "./ParticleField";
+import { trackEvent } from "@/lib/analytics";
 import { abrirWhatsApp } from "./contacto";
 
-// La cortina se abre en ~0,9 s: el texto entra apenas empieza a abrirse, para no demorar el LCP.
-const demora = (s: number) => ({ animationDelay: `${Math.max(0, s - 0.55)}s` });
+// La cortina se abre en ~0,6 s: el texto entra apenas empieza a abrirse, para que título y botones
+// se vean antes de 1 segundo.
+const demora = (s: number) => ({ animationDelay: `${Math.max(0, s - 0.85)}s` });
+
+const irAlFormulario = () => {
+  trackEvent("cta_click", { location: "hero" });
+  document.getElementById("contacto")?.scrollIntoView({ behavior: "smooth" });
+};
 
 const HomeHero = () => {
   const datos = [
@@ -63,11 +70,7 @@ const HomeHero = () => {
         </p>
 
         <div className="cx-rise mt-10 flex flex-wrap gap-4" style={demora(1.55)}>
-          <button
-            type="button"
-            onClick={() => abrirWhatsApp("hero", "Hola CapassoTech, quiero contarles qué necesito")}
-            className="cx-btn cx-btn-primary"
-          >
+          <button type="button" onClick={irAlFormulario} className="cx-btn cx-btn-primary">
             Contanos qué necesitás
             <ArrowRight className="cx-arrow h-5 w-5" />
           </button>
@@ -76,6 +79,10 @@ const HomeHero = () => {
             WhatsApp
           </button>
         </div>
+
+        <p className="cx-rise mt-5 text-sm text-capasso-muted md:text-base" style={demora(1.6)}>
+          Llamada de 15 min sin costo · Respondemos en menos de 1 día hábil
+        </p>
 
         <dl className="cx-rise mt-16 grid max-w-2xl grid-cols-2 gap-8 border-t border-[#e2e7ed] pt-10" style={demora(1.75)}>
           {datos.map((d) => (

@@ -8,6 +8,8 @@ import WhatWeDo from "@/components/home/WhatWeDo";
 import SystemsMarquee from "@/components/home/SystemsMarquee";
 import StepsSection from "@/components/home/StepsSection";
 import ClientsSection from "@/components/home/ClientsSection";
+import TestimoniosSection from "@/components/home/TestimoniosSection";
+import PainsSection from "@/components/home/PainsSection";
 import ClosingSection from "@/components/home/ClosingSection";
 import FaqSection from "@/components/home/FaqSection";
 import { PREGUNTAS } from "@/data/preguntas-frecuentes";
@@ -65,6 +67,8 @@ const Home = () => {
       <main>
         <HomeHero />
         <ClientsSection />
+        <TestimoniosSection />
+        <PainsSection />
         <WhatWeDo />
         <StepsSection />
         <SystemsMarquee />

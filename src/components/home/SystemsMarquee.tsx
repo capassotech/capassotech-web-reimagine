@@ -1,6 +1,4 @@
-import { TYPEWRITER_WORDS } from "@/data/typewriter-words";
-
-// Palabras cortas para la cinta gigante. La lista completa queda en texto oculto para buscadores.
+// Palabras cortas para la cinta gigante.
 const FILA_1 = ["Facturación electrónica", "Logística", "Mercado Libre", "Punto de venta", "Cursos online", "Cobros"];
 const FILA_2 = ["Stock", "Control de flota", "Catálogos", "Tableros", "Turnos", "Integraciones", "Apps móviles"];
 
@@ -46,9 +44,6 @@ const SystemsMarquee = () => (
       <Fila palabras={FILA_1} />
       <Fila palabras={FILA_2} invertida rellena />
     </div>
-    <p className="sr-only">
-      Desarrollamos software a medida, incluyendo {TYPEWRITER_WORDS.join(", ")}, entre otros sistemas y soluciones para empresas.
-    </p>
   </section>
 );
 

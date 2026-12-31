@@ -50,7 +50,7 @@ const About = () => {
   const cierreRef = useReveal();
 
   usePageSEO({
-    title: "Nosotros - el equipo detrás de tu software",
+    title: "La empresa | CapassoTech",
     description: `CapassoTech: ingenieros, programadores, diseñadores y project managers en toda Argentina, con base en Paraná. Más de ${getYearsOfExperience()} años haciendo software a medida.`,
     canonical: "https://capassotech.com/nosotros",
     image: "https://capassotech.com/og-image.jpg",

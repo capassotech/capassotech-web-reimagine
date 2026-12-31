@@ -21,13 +21,6 @@ const DOLORES = [
     mensaje: "Hola CapassoTech, tenemos una empresa de transporte y queremos ordenar los viajes y la facturación",
   },
   {
-    // Vialto
-    dolor: "No sabés cuánto combustible carga cada camión.",
-    solucion: "El chofer carga el ticket desde el celular y ves el consumo de cada unidad.",
-    etiqueta: "Control de flota",
-    mensaje: "Hola CapassoTech, queremos controlar el combustible de nuestra flota",
-  },
-  {
     // Andretich
     dolor: "Publicás miles de productos a mano.",
     solucion: "Los cargás una vez y salen en tu web y en Mercado Libre, con precio y stock al día.",
@@ -94,9 +87,8 @@ const PainsSection = () => {
       <div className="cx-axis" aria-hidden="true" />
 
       <div className="cx-content relative">
-        <p className="cx-label reveal">¿Te suena?</p>
-        <h2 className="cx-display cx-title-lg reveal reveal-delay-1 mt-5 max-w-[14ch]">
-          ¿Cuál es tu <span className="cx-gradient-text">dolor de cabeza?</span>
+        <h2 className="cx-display cx-title-lg reveal">
+          Lo que <span className="cx-gradient-text">resolvemos</span>
         </h2>
 
         <div ref={listaRef} className="mt-16 grid gap-12 lg:mt-24 lg:grid-cols-12 lg:gap-16">

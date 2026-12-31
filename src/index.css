@@ -608,7 +608,7 @@
   z-index: 30;
   background: var(--cx-ink);
   pointer-events: none;
-  animation: 0.9s var(--cx-ease-cut) 0.1s forwards;
+  animation: 0.6s var(--cx-ease-cut) 0.05s forwards;
 }
 .cx-veil-l { left: 0; animation-name: cx-veil-l; }
 .cx-veil-r { right: 0; animation-name: cx-veil-r; }
@@ -792,6 +792,9 @@
 .cx .cx-pill { border-color: var(--cx-line); background: var(--cx-bg-2); color: var(--cx-text); text-transform: none; letter-spacing: 0; font-size: 14px; }
 .cx .cx-live { box-shadow: 0 0 0 4px rgba(73, 181, 231, 0.18); }
 .cx .cx-label { color: var(--cx-link); font-size: 13px; letter-spacing: 0.12em; }
+.cx .cx-pain.cx-display { color: #9aa4b1; }
+.cx .cx-pain.cx-display:hover { color: #3d4652; }
+.cx .cx-pain.cx-display[aria-selected="true"], .cx .cx-pain.cx-display[aria-expanded="true"] { color: var(--cx-text); }
 
 .cx .cx-btn { min-height: 52px; padding: 0 26px; border-radius: 10px; font-weight: 600; }
 .cx .cx-btn:hover { transform: none; }

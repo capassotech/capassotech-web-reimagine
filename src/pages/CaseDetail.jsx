@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { trackEvent } from "@/lib/analytics";
 import { usePageSEO } from "@/hooks/usePageSEO";
 import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
+import { abrirAgenda } from "@/components/home/contacto";
 
 const defaultWhatsappMessage = "Hola CapassoTech, quiero asesoría";
 
@@ -84,6 +85,26 @@ const CaseDetail = () => {
         <section className="bg-capasso-dark py-20">
           <div className="container mx-auto grid gap-12 px-4 lg:grid-cols-3">
             <div className="lg:col-span-2 space-y-10">
+              {/* Se muestran solo si el caso los trae en cases.json: resultado {valor, texto} y capturas [{src, alt}] */}
+              {caseStudy.resultado && (
+                <div className="rounded-2xl border border-capasso-primary/30 bg-capasso-primary/10 p-8">
+                  <p className="text-5xl font-bold text-white md:text-6xl">{caseStudy.resultado.valor}</p>
+                  <p className="mt-3 text-lg text-capasso-light/80">{caseStudy.resultado.texto}</p>
+                </div>
+              )}
+              {caseStudy.capturas?.length > 0 && (
+                <div className="grid gap-4 sm:grid-cols-2">
+                  {caseStudy.capturas.map((captura) => (
+                    <img
+                      key={captura.src}
+                      src={captura.src}
+                      alt={captura.alt}
+                      loading="lazy"
+                      className="w-full rounded-2xl border border-capasso-gray/60 object-cover"
+                    />
+                  ))}
+                </div>
+              )}
               <div className="rounded-2xl border border-capasso-gray/60 bg-capasso-secondary/70 p-8">
                 <h2 className="text-2xl font-semibold text-white">Desafío</h2>
                 <ul className="mt-4 space-y-2 text-sm text-capasso-light/80">
@@ -147,7 +168,7 @@ const CaseDetail = () => {
                   Coordinemos una call para mostrarte cómo adaptar esta solución a tu contexto.
                 </p>
                 <div className="mt-4 flex flex-col gap-3">
-                  <Button onClick={() => openWhatsApp("case_detail_sidebar", `Hola CapassoTech, vi el caso "${caseStudy.title}" y quiero agendar una llamada para un proyecto similar`)} className="btn-primary w-full">
+                  <Button onClick={() => abrirAgenda("case_detail_sidebar")} className="btn-primary w-full">
                     Agendar reunión
                   </Button>
                   <Button onClick={() => openWhatsApp("case_detail_sidebar")} className="btn-secondary inline-flex w-full items-center justify-center gap-2">
@@ -168,7 +189,7 @@ const CaseDetail = () => {
                 Te proponemos un plan de abordaje con roadmap, métricas de éxito y equipo sugerido en menos de 24 horas.
               </p>
               <div className="mt-6 flex flex-wrap gap-4">
-                <Button onClick={() => openWhatsApp("case_detail_cta", `Hola CapassoTech, vi el caso "${caseStudy.title}" y quiero agendar una llamada`)} className="btn-primary px-8 py-4 text-lg">
+                <Button onClick={() => abrirAgenda("case_detail_cta")} className="btn-primary px-8 py-4 text-lg">
                   Agendar reunión
                 </Button>
                 <Button onClick={() => openWhatsApp("case_detail_cta")} className="btn-secondary inline-flex items-center gap-2 px-8 py-4 text-lg">
